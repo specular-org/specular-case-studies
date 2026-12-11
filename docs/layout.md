@@ -38,4 +38,4 @@ The run directory is the experiment record. Original files keep their relative p
 
 ## Upstream issue folders
 
-A system may also have `systems/<system>/upstream-issues/issue-<n>/`. Each folder holds the model, the TLC configuration, and the TLC output that go with one issue in the system's own tracker, copied unchanged from a run so that the folder can be checked on its own. `upstream-issues/README.md` lists the folders and the model each one uses.
+A system may also have `systems/<system>/upstream-issues/issue-<n>/`. Each folder holds the model, the TLC configuration, and the TLC output that go with one issue in the system's own tracker, copied unchanged from a run so that the folder can be checked on its own. `upstream-issues/README.md` lists the folders.
