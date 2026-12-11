@@ -35,3 +35,7 @@ systems/<system>/
 `overview.md` is the summary for a system. It records which modules were studied and summarizes the confirmed bugs. It may be absent until that system has been reviewed.
 
 The run directory is the experiment record. Original files keep their relative paths directly beneath it. Generated provenance and file inventories are kept under `.record/`.
+
+## Upstream issue folders
+
+A system may also have `systems/<system>/upstream-issues/issue-<n>/`. Each folder holds the model, the TLC configuration, and the TLC output that go with one issue in the system's own tracker, copied unchanged from a run so that the folder can be checked on its own. `upstream-issues/README.md` lists the folders and the model each one uses.

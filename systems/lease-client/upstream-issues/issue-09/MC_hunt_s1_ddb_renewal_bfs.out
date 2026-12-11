@@ -1,0 +1,4401 @@
+TLC2 Version 2026.11.26.020825 (rev: 1138302)
+Running breadth-first search Model-Checking with fp 74 and seed -4436971936748919407 with 4 workers on 96 cores with 8832MB heap and 3072MB offheap memory [pid: 139207] (Linux 6.8.0-1044-azure amd64, Ubuntu 21.0.13.1 64bit, OffHeapDiskFPSet, DiskStateQueue).
+Parsing file /home/ubuntu/lease-client-20261205/specular-6137913d/runs/lc-a-blind-all/lease-client/.specular-output/spec/MC.tla
+Parsing file /home/ubuntu/lease-client-20261205/specular-6137913d/runs/lc-a-blind-all/lease-client/.specular-output/spec/base.tla
+Parsing file /tmp/tlc-5356087583734807599/_TLCTrace.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-5356087583734807599/Integers.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-5356087583734807599/Sequences.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-5356087583734807599/FiniteSets.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-5356087583734807599/TLC.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-5356087583734807599/Naturals.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-5356087583734807599/TLCExt.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module base
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module MC
+Linting of module base
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module MC
+Starting... (2026-12-05 10:26:14)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-05 10:26:15.
+Progress(41) at 2026-12-05 10:26:18: 87,220 states generated (87,220 s/min), 50,297 distinct states found (50,297 ds/min), 6,829 states left on queue.
+Error: Invariant HealthyHolderKeepsLease is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ faults = {}
+/\ mode = <<"none">>
+/\ app = <<"idle">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 0,
+     version |-> 0,
+     st |-> "Idle",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 0 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<0>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 0,
+  release |-> 0,
+  acq |-> <<0>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 0
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"NoSession">>
+/\ lastFenced = 0
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "none",
+     sentAt |-> 0,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 0, fence |-> 0, version |-> 0, released |-> FALSE, writer |-> 0]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 0,
+     version |-> 0,
+     st |-> "Idle",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 0 ] >>
+/\ goneAt = -1
+/\ verAt = <<>>
+/\ guardSaved = <<[owner |-> 0, fence |-> 0]>>
+/\ nonceCtr = 0
+/\ reply = <<FALSE>>
+/\ wsent = <<>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"None">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 2: <MCAppAcquire(1) line 70, col 5 to line 70, col 84 of module MC>
+/\ faults = {}
+/\ mode = <<"acquire">>
+/\ app = <<"acquiring">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 0,
+     version |-> 0,
+     st |-> "Idle",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 0 ] >>
+/\ ev = << [ deadline |-> 10,
+     k |-> "Acquire",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<0>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 0,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 0
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Step">>
+/\ lastFenced = 0
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "none",
+     sentAt |-> 0,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 0, fence |-> 0, version |-> 0, released |-> FALSE, writer |-> 0]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 0,
+     version |-> 0,
+     st |-> "Idle",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 0 ] >>
+/\ goneAt = -1
+/\ verAt = <<>>
+/\ guardSaved = <<[owner |-> 0, fence |-> 0]>>
+/\ nonceCtr = 0
+/\ reply = <<FALSE>>
+/\ wsent = <<>>
+/\ acqDl = <<10>>
+/\ tmr = <<0>>
+/\ status = <<"None">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 3: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"acquire">>
+/\ app = <<"acquiring">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 0,
+     version |-> 0,
+     st |-> "Reading",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 10,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 0 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<0>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 0,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 0
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 0
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "read",
+     sentAt |-> 0,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 0, fence |-> 0, version |-> 0, released |-> FALSE, writer |-> 0]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 0,
+     version |-> 0,
+     st |-> "Idle",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 0 ] >>
+/\ goneAt = -1
+/\ verAt = <<>>
+/\ guardSaved = <<[owner |-> 0, fence |-> 0]>>
+/\ nonceCtr = 0
+/\ reply = <<FALSE>>
+/\ wsent = <<>>
+/\ acqDl = <<10>>
+/\ tmr = <<0>>
+/\ status = <<"None">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 4: <MCNext line 98, col 8 to line 98, col 27 of module MC>
+/\ faults = {}
+/\ mode = <<"acquire">>
+/\ app = <<"acquiring">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 0,
+     version |-> 0,
+     st |-> "Reading",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 10,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 0 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<0>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 0,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 1
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 0
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "read",
+     sentAt |-> 0,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 0, fence |-> 0, version |-> 0, released |-> FALSE, writer |-> 0]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 0,
+     version |-> 0,
+     st |-> "Idle",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 0 ] >>
+/\ goneAt = -1
+/\ verAt = <<>>
+/\ guardSaved = <<[owner |-> 0, fence |-> 0]>>
+/\ nonceCtr = 0
+/\ reply = <<FALSE>>
+/\ wsent = <<>>
+/\ acqDl = <<10>>
+/\ tmr = <<0>>
+/\ status = <<"None">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 5: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"acquire">>
+/\ app = <<"acquiring">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 0,
+     version |-> 0,
+     st |-> "Reading",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 10,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 0 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<0>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 0,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 1
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 0
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "read",
+     sentAt |-> 0,
+     ans |->
+         [ k |-> "ReadDone",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 0, fence |-> 0, version |-> 0, released |-> FALSE, writer |-> 0]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 0,
+     version |-> 0,
+     st |-> "Idle",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 0 ] >>
+/\ goneAt = -1
+/\ verAt = <<>>
+/\ guardSaved = <<[owner |-> 0, fence |-> 0]>>
+/\ nonceCtr = 0
+/\ reply = <<FALSE>>
+/\ wsent = <<>>
+/\ acqDl = <<10>>
+/\ tmr = <<0>>
+/\ status = <<"None">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 6: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"acquire">>
+/\ app = <<"acquiring">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 0,
+     version |-> 0,
+     st |-> "Reading",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 10,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 0 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "ReadDone",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<0>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 0,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 1
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Step">>
+/\ lastFenced = 0
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "none",
+     sentAt |-> 0,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 0, fence |-> 0, version |-> 0, released |-> FALSE, writer |-> 0]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 0,
+     version |-> 0,
+     st |-> "Idle",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 0 ] >>
+/\ goneAt = -1
+/\ verAt = <<>>
+/\ guardSaved = <<[owner |-> 0, fence |-> 0]>>
+/\ nonceCtr = 0
+/\ reply = <<FALSE>>
+/\ wsent = <<>>
+/\ acqDl = <<10>>
+/\ tmr = <<0>>
+/\ status = <<"None">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 7: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"acquire">>
+/\ app = <<"acquiring">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 0,
+     st |-> "Writing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 1, at |-> 1],
+     deadline |-> 10,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 0 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<0>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 0,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 1
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 0
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 1,
+     new |->
+         [ owner |-> 1,
+           fence |-> 1,
+           version |-> 1,
+           released |-> FALSE,
+           writer |-> 1 ],
+     expect |-> 0,
+     kind |-> "cas",
+     sentAt |-> 1,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 0, fence |-> 0, version |-> 0, released |-> FALSE, writer |-> 0]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 0,
+     version |-> 0,
+     st |-> "Idle",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 0 ] >>
+/\ goneAt = -1
+/\ verAt = <<>>
+/\ guardSaved = <<[owner |-> 0, fence |-> 0]>>
+/\ nonceCtr = 1
+/\ reply = <<FALSE>>
+/\ wsent = <<1>>
+/\ acqDl = <<10>>
+/\ tmr = <<0>>
+/\ status = <<"None">>
+/\ relQ = <<FALSE>>
+/\ net = { [ c |-> 1,
+    owner |-> 1,
+    nonce |-> 1,
+    new |->
+        [ owner |-> 1,
+          fence |-> 1,
+          version |-> 1,
+          released |-> FALSE,
+          writer |-> 1 ],
+    expect |-> 0,
+    sentAt |-> 1 ] }
+
+State 8: <MCNext line 95, col 8 to line 97, col 67 of module MC>
+/\ faults = {}
+/\ mode = <<"acquire">>
+/\ app = <<"acquiring">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 0,
+     st |-> "Writing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 1, at |-> 1],
+     deadline |-> 10,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 0 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<0>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 0,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 1
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 0
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 1,
+     new |->
+         [ owner |-> 1,
+           fence |-> 1,
+           version |-> 1,
+           released |-> FALSE,
+           writer |-> 1 ],
+     expect |-> 0,
+     kind |-> "cas",
+     sentAt |-> 1,
+     ans |->
+         [ k |-> "Ok",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> TRUE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 0,
+     version |-> 0,
+     st |-> "Idle",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 0 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 0, fence |-> 0]>>
+/\ nonceCtr = 1
+/\ reply = <<FALSE>>
+/\ wsent = <<1>>
+/\ acqDl = <<10>>
+/\ tmr = <<0>>
+/\ status = <<"None">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 9: <MCNext line 98, col 8 to line 98, col 27 of module MC>
+/\ faults = {}
+/\ mode = <<"acquire">>
+/\ app = <<"acquiring">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 0,
+     st |-> "Writing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 1, at |-> 1],
+     deadline |-> 10,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 0 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<0>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 0,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 2
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 0
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 1,
+     new |->
+         [ owner |-> 1,
+           fence |-> 1,
+           version |-> 1,
+           released |-> FALSE,
+           writer |-> 1 ],
+     expect |-> 0,
+     kind |-> "cas",
+     sentAt |-> 1,
+     ans |->
+         [ k |-> "Ok",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> TRUE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 0,
+     version |-> 0,
+     st |-> "Idle",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 0 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 0, fence |-> 0]>>
+/\ nonceCtr = 1
+/\ reply = <<FALSE>>
+/\ wsent = <<1>>
+/\ acqDl = <<10>>
+/\ tmr = <<0>>
+/\ status = <<"None">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 10: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"acquire">>
+/\ app = <<"acquiring">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 0,
+     st |-> "Writing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 1, at |-> 1],
+     deadline |-> 10,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 0 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "CasOk",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<0>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 0,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 2
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Step">>
+/\ lastFenced = 0
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "none",
+     sentAt |-> 0,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 0,
+     version |-> 0,
+     st |-> "Idle",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 0 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 0, fence |-> 0]>>
+/\ nonceCtr = 1
+/\ reply = <<FALSE>>
+/\ wsent = <<1>>
+/\ acqDl = <<10>>
+/\ tmr = <<0>>
+/\ status = <<"None">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 11: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Holding",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<3>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 0,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 2
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"HolderWait">>
+/\ lastFenced = 0
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "none",
+     sentAt |-> 0,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Holding",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 1
+/\ reply = <<FALSE>>
+/\ wsent = <<1>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 12: <MCNext line 98, col 8 to line 98, col 27 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Holding",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<3>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 0,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 3
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"HolderWait">>
+/\ lastFenced = 0
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "none",
+     sentAt |-> 0,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Holding",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 1
+/\ reply = <<FALSE>>
+/\ wsent = <<1>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 13: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Holding",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "Renew",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<5>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 0,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 3
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Step">>
+/\ lastFenced = 0
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "none",
+     sentAt |-> 0,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Holding",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 1
+/\ reply = <<FALSE>>
+/\ wsent = <<1>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 14: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 2, at |-> 3],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<5>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 0,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 3
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 0
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 2,
+     new |->
+         [ owner |-> 1,
+           fence |-> 1,
+           version |-> 2,
+           released |-> FALSE,
+           writer |-> 2 ],
+     expect |-> 1,
+     kind |-> "cas",
+     sentAt |-> 3,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 2, at |-> 3],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 2
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = { [ c |-> 1,
+    owner |-> 1,
+    nonce |-> 2,
+    new |->
+        [ owner |-> 1,
+          fence |-> 1,
+          version |-> 2,
+          released |-> FALSE,
+          writer |-> 2 ],
+    expect |-> 1,
+    sentAt |-> 3 ] }
+
+State 15: <MCNext line 98, col 8 to line 98, col 27 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 2, at |-> 3],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<5>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 0,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 4
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 0
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 2,
+     new |->
+         [ owner |-> 1,
+           fence |-> 1,
+           version |-> 2,
+           released |-> FALSE,
+           writer |-> 2 ],
+     expect |-> 1,
+     kind |-> "cas",
+     sentAt |-> 3,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 2, at |-> 3],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 2
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = { [ c |-> 1,
+    owner |-> 1,
+    nonce |-> 2,
+    new |->
+        [ owner |-> 1,
+          fence |-> 1,
+          version |-> 2,
+          released |-> FALSE,
+          writer |-> 2 ],
+    expect |-> 1,
+    sentAt |-> 3 ] }
+
+State 16: <MCFencedStart(1) line 74, col 5 to line 76, col 41 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 2, at |-> 3],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<5>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 1,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 4
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 0
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 2,
+     new |->
+         [ owner |-> 1,
+           fence |-> 1,
+           version |-> 2,
+           released |-> FALSE,
+           writer |-> 2 ],
+     expect |-> 1,
+     kind |-> "cas",
+     sentAt |-> 3,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 1,
+     fence |-> 1,
+     locked |-> FALSE,
+     open |-> TRUE,
+     since |-> 4,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 2, at |-> 3],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 2
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = { [ c |-> 1,
+    owner |-> 1,
+    nonce |-> 2,
+    new |->
+        [ owner |-> 1,
+          fence |-> 1,
+          version |-> 2,
+          released |-> FALSE,
+          writer |-> 2 ],
+    expect |-> 1,
+    sentAt |-> 3 ] }
+
+State 17: <MCNext line 95, col 8 to line 97, col 67 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 2, at |-> 3],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<5>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 1,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 4
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 0
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 2,
+     new |->
+         [ owner |-> 1,
+           fence |-> 1,
+           version |-> 2,
+           released |-> FALSE,
+           writer |-> 2 ],
+     expect |-> 1,
+     kind |-> "cas",
+     sentAt |-> 3,
+     ans |->
+         [ k |-> "Unknown",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 1,
+     fence |-> 1,
+     locked |-> FALSE,
+     open |-> TRUE,
+     since |-> 4,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 2, at |-> 3],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 2
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 18: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 2, at |-> 3],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "CasUnknown",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<5>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 1,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 4
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Step">>
+/\ lastFenced = 0
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "none",
+     sentAt |-> 0,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 1,
+     fence |-> 1,
+     locked |-> FALSE,
+     open |-> TRUE,
+     since |-> 4,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 2, at |-> 3],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 2
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 19: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 2, at |-> 3],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<5>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 1,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 4
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 0
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "read",
+     sentAt |-> 4,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 1,
+     fence |-> 1,
+     locked |-> FALSE,
+     open |-> TRUE,
+     since |-> 4,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 2, at |-> 3],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 2
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 20: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 2, at |-> 3],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<5>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 1,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 4
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "read",
+     sentAt |-> 4,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 2, at |-> 3],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 2
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 21: <MCNext line 98, col 8 to line 98, col 27 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 2, at |-> 3],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<5>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 1,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 5
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "read",
+     sentAt |-> 4,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 2, at |-> 3],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 2
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 22: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 2, at |-> 3],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<5>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 1,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 5
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "read",
+     sentAt |-> 4,
+     ans |->
+         [ k |-> "ReadDone",
+           r |->
+               [ owner |-> 1,
+                 fence |-> 1,
+                 version |-> 1,
+                 released |-> FALSE,
+                 writer |-> 1 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 2, at |-> 3],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 2
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 23: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 2, at |-> 3],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "ReadDone",
+     r |->
+         [ owner |-> 1,
+           fence |-> 1,
+           version |-> 1,
+           released |-> FALSE,
+           writer |-> 1 ] ] >>
+/\ nextBeat = <<5>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 1,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 5
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Step">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "none",
+     sentAt |-> 0,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 2, at |-> 3],
+     deadline |-> 0,
+     pending |-> [nonce |-> 0, at |-> 0],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 2
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 24: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Holding",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 2, at |-> 3],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<5>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 1,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 5
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"HolderWait">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "none",
+     sentAt |-> 0,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Holding",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 2, at |-> 3],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 2
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 25: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Holding",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 2, at |-> 3],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "Renew",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<7>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 1,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 5
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Step">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "none",
+     sentAt |-> 0,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Holding",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 2, at |-> 3],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 2
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 26: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 3, at |-> 5],
+     deadline |-> 0,
+     pending |-> [nonce |-> 2, at |-> 3],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<7>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 1,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 5
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 3,
+     new |->
+         [ owner |-> 1,
+           fence |-> 1,
+           version |-> 2,
+           released |-> FALSE,
+           writer |-> 3 ],
+     expect |-> 1,
+     kind |-> "cas",
+     sentAt |-> 5,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 3, at |-> 5],
+     deadline |-> 0,
+     pending |-> [nonce |-> 2, at |-> 3],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 3
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3, 5>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = { [ c |-> 1,
+    owner |-> 1,
+    nonce |-> 3,
+    new |->
+        [ owner |-> 1,
+          fence |-> 1,
+          version |-> 2,
+          released |-> FALSE,
+          writer |-> 3 ],
+    expect |-> 1,
+    sentAt |-> 5 ] }
+
+State 27: <MCFencedStart(1) line 74, col 5 to line 76, col 41 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 3, at |-> 5],
+     deadline |-> 0,
+     pending |-> [nonce |-> 2, at |-> 3],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<7>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 2,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 5
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 3,
+     new |->
+         [ owner |-> 1,
+           fence |-> 1,
+           version |-> 2,
+           released |-> FALSE,
+           writer |-> 3 ],
+     expect |-> 1,
+     kind |-> "cas",
+     sentAt |-> 5,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 1,
+     fence |-> 1,
+     locked |-> FALSE,
+     open |-> TRUE,
+     since |-> 5,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 3, at |-> 5],
+     deadline |-> 0,
+     pending |-> [nonce |-> 2, at |-> 3],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 3
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3, 5>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = { [ c |-> 1,
+    owner |-> 1,
+    nonce |-> 3,
+    new |->
+        [ owner |-> 1,
+          fence |-> 1,
+          version |-> 2,
+          released |-> FALSE,
+          writer |-> 3 ],
+    expect |-> 1,
+    sentAt |-> 5 ] }
+
+State 28: <MCNext line 95, col 8 to line 97, col 67 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 3, at |-> 5],
+     deadline |-> 0,
+     pending |-> [nonce |-> 2, at |-> 3],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<7>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 2,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 5
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 3,
+     new |->
+         [ owner |-> 1,
+           fence |-> 1,
+           version |-> 2,
+           released |-> FALSE,
+           writer |-> 3 ],
+     expect |-> 1,
+     kind |-> "cas",
+     sentAt |-> 5,
+     ans |->
+         [ k |-> "Unknown",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 1,
+     fence |-> 1,
+     locked |-> FALSE,
+     open |-> TRUE,
+     since |-> 5,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 3, at |-> 5],
+     deadline |-> 0,
+     pending |-> [nonce |-> 2, at |-> 3],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 3
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3, 5>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 29: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 3, at |-> 5],
+     deadline |-> 0,
+     pending |-> [nonce |-> 2, at |-> 3],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<7>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 2,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 5
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 3,
+     new |->
+         [ owner |-> 1,
+           fence |-> 1,
+           version |-> 2,
+           released |-> FALSE,
+           writer |-> 3 ],
+     expect |-> 1,
+     kind |-> "cas",
+     sentAt |-> 5,
+     ans |->
+         [ k |-> "Unknown",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 3, at |-> 5],
+     deadline |-> 0,
+     pending |-> [nonce |-> 2, at |-> 3],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 3
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3, 5>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 30: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 3, at |-> 5],
+     deadline |-> 0,
+     pending |-> [nonce |-> 2, at |-> 3],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "CasUnknown",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<7>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 2,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 5
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Step">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "none",
+     sentAt |-> 0,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 3, at |-> 5],
+     deadline |-> 0,
+     pending |-> [nonce |-> 2, at |-> 3],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 3
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3, 5>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 31: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 3, at |-> 5],
+     deadline |-> 0,
+     pending |-> [nonce |-> 2, at |-> 3],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<7>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 2,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 5
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "read",
+     sentAt |-> 5,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 3, at |-> 5],
+     deadline |-> 0,
+     pending |-> [nonce |-> 2, at |-> 3],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 3
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3, 5>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 32: <MCNext line 98, col 8 to line 98, col 27 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 3, at |-> 5],
+     deadline |-> 0,
+     pending |-> [nonce |-> 2, at |-> 3],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<7>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 2,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 6
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "read",
+     sentAt |-> 5,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 3, at |-> 5],
+     deadline |-> 0,
+     pending |-> [nonce |-> 2, at |-> 3],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 3
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3, 5>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 33: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 3, at |-> 5],
+     deadline |-> 0,
+     pending |-> [nonce |-> 2, at |-> 3],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<7>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 2,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 6
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "read",
+     sentAt |-> 5,
+     ans |->
+         [ k |-> "ReadDone",
+           r |->
+               [ owner |-> 1,
+                 fence |-> 1,
+                 version |-> 1,
+                 released |-> FALSE,
+                 writer |-> 1 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 3, at |-> 5],
+     deadline |-> 0,
+     pending |-> [nonce |-> 2, at |-> 3],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 3
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3, 5>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 34: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 3, at |-> 5],
+     deadline |-> 0,
+     pending |-> [nonce |-> 2, at |-> 3],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "ReadDone",
+     r |->
+         [ owner |-> 1,
+           fence |-> 1,
+           version |-> 1,
+           released |-> FALSE,
+           writer |-> 1 ] ] >>
+/\ nextBeat = <<7>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 2,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 6
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Step">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "none",
+     sentAt |-> 0,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 3, at |-> 5],
+     deadline |-> 0,
+     pending |-> [nonce |-> 2, at |-> 3],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 3
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3, 5>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 35: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Holding",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 3, at |-> 5],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<7>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 2,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 6
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"HolderWait">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "none",
+     sentAt |-> 0,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Holding",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 3, at |-> 5],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 3
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3, 5>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 36: <MCNext line 98, col 8 to line 98, col 27 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Holding",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 3, at |-> 5],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<7>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 2,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 7
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"HolderWait">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "none",
+     sentAt |-> 0,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Holding",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 3, at |-> 5],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 3
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3, 5>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 37: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Holding",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 3, at |-> 5],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "Renew",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<9>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 2,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 7
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Step">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "none",
+     sentAt |-> 0,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Holding",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 0, at |-> 0],
+     deadline |-> 0,
+     pending |-> [nonce |-> 3, at |-> 5],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 3
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3, 5>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 38: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 4, at |-> 7],
+     deadline |-> 0,
+     pending |-> [nonce |-> 3, at |-> 5],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<9>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 2,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 7
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 4,
+     new |->
+         [ owner |-> 1,
+           fence |-> 1,
+           version |-> 2,
+           released |-> FALSE,
+           writer |-> 4 ],
+     expect |-> 1,
+     kind |-> "cas",
+     sentAt |-> 7,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 4, at |-> 7],
+     deadline |-> 0,
+     pending |-> [nonce |-> 3, at |-> 5],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 4
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3, 5, 7>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = { [ c |-> 1,
+    owner |-> 1,
+    nonce |-> 4,
+    new |->
+        [ owner |-> 1,
+          fence |-> 1,
+          version |-> 2,
+          released |-> FALSE,
+          writer |-> 4 ],
+    expect |-> 1,
+    sentAt |-> 7 ] }
+
+State 39: <MCNext line 98, col 8 to line 98, col 27 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 4, at |-> 7],
+     deadline |-> 0,
+     pending |-> [nonce |-> 3, at |-> 5],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<9>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 2,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 8
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 4,
+     new |->
+         [ owner |-> 1,
+           fence |-> 1,
+           version |-> 2,
+           released |-> FALSE,
+           writer |-> 4 ],
+     expect |-> 1,
+     kind |-> "cas",
+     sentAt |-> 7,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 4, at |-> 7],
+     deadline |-> 0,
+     pending |-> [nonce |-> 3, at |-> 5],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 4
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3, 5, 7>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = { [ c |-> 1,
+    owner |-> 1,
+    nonce |-> 4,
+    new |->
+        [ owner |-> 1,
+          fence |-> 1,
+          version |-> 2,
+          released |-> FALSE,
+          writer |-> 4 ],
+    expect |-> 1,
+    sentAt |-> 7 ] }
+
+State 40: <MCFencedStart(1) line 74, col 5 to line 76, col 41 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 4, at |-> 7],
+     deadline |-> 0,
+     pending |-> [nonce |-> 3, at |-> 5],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<9>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 3,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 8
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 4,
+     new |->
+         [ owner |-> 1,
+           fence |-> 1,
+           version |-> 2,
+           released |-> FALSE,
+           writer |-> 4 ],
+     expect |-> 1,
+     kind |-> "cas",
+     sentAt |-> 7,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 1,
+     fence |-> 1,
+     locked |-> FALSE,
+     open |-> TRUE,
+     since |-> 8,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 4, at |-> 7],
+     deadline |-> 0,
+     pending |-> [nonce |-> 3, at |-> 5],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 4
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3, 5, 7>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = { [ c |-> 1,
+    owner |-> 1,
+    nonce |-> 4,
+    new |->
+        [ owner |-> 1,
+          fence |-> 1,
+          version |-> 2,
+          released |-> FALSE,
+          writer |-> 4 ],
+    expect |-> 1,
+    sentAt |-> 7 ] }
+
+State 41: <MCNext line 95, col 8 to line 97, col 67 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 4, at |-> 7],
+     deadline |-> 0,
+     pending |-> [nonce |-> 3, at |-> 5],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<9>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 3,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 8
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 4,
+     new |->
+         [ owner |-> 1,
+           fence |-> 1,
+           version |-> 2,
+           released |-> FALSE,
+           writer |-> 4 ],
+     expect |-> 1,
+     kind |-> "cas",
+     sentAt |-> 7,
+     ans |->
+         [ k |-> "Unknown",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 1,
+     fence |-> 1,
+     locked |-> FALSE,
+     open |-> TRUE,
+     since |-> 8,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 4, at |-> 7],
+     deadline |-> 0,
+     pending |-> [nonce |-> 3, at |-> 5],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 4
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3, 5, 7>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 42: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 4, at |-> 7],
+     deadline |-> 0,
+     pending |-> [nonce |-> 3, at |-> 5],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "CasUnknown",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<9>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 3,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 8
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Step">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "none",
+     sentAt |-> 0,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 1,
+     fence |-> 1,
+     locked |-> FALSE,
+     open |-> TRUE,
+     since |-> 8,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "Renewing",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 4, at |-> 7],
+     deadline |-> 0,
+     pending |-> [nonce |-> 3, at |-> 5],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 4
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3, 5, 7>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 43: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 4, at |-> 7],
+     deadline |-> 0,
+     pending |-> [nonce |-> 3, at |-> 5],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<9>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 3,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 8
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "read",
+     sentAt |-> 8,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 1,
+     fence |-> 1,
+     locked |-> FALSE,
+     open |-> TRUE,
+     since |-> 8,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 4, at |-> 7],
+     deadline |-> 0,
+     pending |-> [nonce |-> 3, at |-> 5],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 4
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3, 5, 7>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 44: <MCNext line 91, col 14 to line 91, col 46 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 4, at |-> 7],
+     deadline |-> 0,
+     pending |-> [nonce |-> 3, at |-> 5],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<9>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 3,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 8
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "read",
+     sentAt |-> 8,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 4, at |-> 7],
+     deadline |-> 0,
+     pending |-> [nonce |-> 3, at |-> 5],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 4
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3, 5, 7>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+State 45: <MCNext line 98, col 8 to line 98, col 27 of module MC>
+/\ faults = {}
+/\ mode = <<"holder">>
+/\ app = <<"hold">>
+/\ cs = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 4, at |-> 7],
+     deadline |-> 0,
+     pending |-> [nonce |-> 3, at |-> 5],
+     leaseStart |-> 1 ] >>
+/\ ev = << [ deadline |-> 0,
+     k |-> "None",
+     r |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ] ] >>
+/\ nextBeat = <<9>>
+/\ fc = [ fail |-> 0,
+  fatal |-> 0,
+  crash |-> 0,
+  drop |-> 0,
+  cancel |-> 0,
+  death |-> 0,
+  pause |-> 0,
+  dup |-> 0,
+  pce |-> 0,
+  occ |-> 0,
+  stall |-> 0,
+  fenced |-> 3,
+  release |-> 0,
+  acq |-> <<1>> ]
+/\ conn = <<"free">>
+/\ viol = {}
+/\ result = <<"none">>
+/\ now = 9
+/\ me = <<1>>
+/\ nextOwner = 1
+/\ pc = <<"Await">>
+/\ lastFenced = 1
+/\ rq = << [ dup |-> FALSE,
+     nonce |-> 0,
+     new |->
+         [ owner |-> 0,
+           fence |-> 0,
+           version |-> 0,
+           released |-> FALSE,
+           writer |-> 0 ],
+     expect |-> 0,
+     kind |-> "read",
+     sentAt |-> 8,
+     ans |->
+         [ k |-> "none",
+           r |->
+               [ owner |-> 0,
+                 fence |-> 0,
+                 version |-> 0,
+                 released |-> FALSE,
+                 writer |-> 0 ] ],
+     applied |-> FALSE ] >>
+/\ tx = << [ owner |-> 0,
+     fence |-> 0,
+     locked |-> FALSE,
+     open |-> FALSE,
+     since |-> 0,
+     dirty |-> FALSE,
+     stalled |-> FALSE ] >>
+/\ rec = [owner |-> 1, fence |-> 1, version |-> 1, released |-> FALSE, writer |-> 1]
+/\ pub = << [ release |-> FALSE,
+     fence |-> 1,
+     version |-> 1,
+     st |-> "RenewResolving",
+     prev |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     obs |-> [version |-> -1, released |-> FALSE, at |-> 0],
+     cur |-> [nonce |-> 4, at |-> 7],
+     deadline |-> 0,
+     pending |-> [nonce |-> 3, at |-> 5],
+     leaseStart |-> 1 ] >>
+/\ goneAt = -1
+/\ verAt = <<1>>
+/\ guardSaved = <<[owner |-> 1, fence |-> 1]>>
+/\ nonceCtr = 4
+/\ reply = <<FALSE>>
+/\ wsent = <<1, 3, 5, 7>>
+/\ acqDl = <<0>>
+/\ tmr = <<0>>
+/\ status = <<"Held">>
+/\ relQ = <<FALSE>>
+/\ net = {}
+
+184891 states generated, 107318 distinct states found, 13702 states left on queue.
+The depth of the complete state graph search is 45.
+Checkpointing of run /home/ubuntu/lease-client-20261205/runs/lc-a-blind-all/scratch/tlc-states-8b39GL/26-12-05-10-26-13.285
+Checkpointing completed at (2026-12-05 10:26:21)
+Finished in 08s at (2026-12-05 10:26:21)
+Trace exploration spec path: ./MC_TTrace_1796466373.tla

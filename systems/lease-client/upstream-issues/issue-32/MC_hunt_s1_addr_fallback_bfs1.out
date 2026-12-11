@@ -1,0 +1,3773 @@
+TLC2 Version 2026.11.26.020825 (rev: 1138302)
+Running breadth-first search Model-Checking with fp 9 and seed 3866303488725604650 with 3 workers on 96 cores with 3925MB heap and 4096MB offheap memory [pid: 1396148] (Linux 6.8.0-1044-azure amd64, Ubuntu 21.0.13.1 64bit, OffHeapDiskFPSet, DiskStateQueue).
+Parsing file /home/ubuntu/lease-client-20261205/specular-6137913d/runs/lc-e-e45b920-dsql/lease-client/.specular-output/spec/MC.tla
+Parsing file /home/ubuntu/lease-client-20261205/specular-6137913d/runs/lc-e-e45b920-dsql/lease-client/.specular-output/spec/base.tla
+Parsing file /tmp/tlc-11589209937055133840/TLC.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-11589209937055133840/_TLCTrace.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-11589209937055133840/Naturals.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-11589209937055133840/Integers.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-11589209937055133840/Sequences.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-11589209937055133840/FiniteSets.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-11589209937055133840/TLCExt.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module base
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module MC
+Linting of module base
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module MC
+Starting... (2026-12-06 14:20:39)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-06 14:20:39.
+Error: Invariant LeaseSurvivesWhileStoreAnswers is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "none",
+  res |-> "none",
+  addr |-> 0,
+  outer |-> 0,
+  tcp |-> 0,
+  conn |-> NoConn,
+  age |-> 0,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 0,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "Holding",
+        ver |-> 1,
+        la |-> 0,
+        wap |-> FALSE,
+        op |-> "none",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 0,
+        wcert |-> FALSE,
+        beat |-> 5 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 0)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> NoActor, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Ready", conn |-> c1]
+/\ fout = <<>>
+/\ cmode = (c1 :> "answering" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "idle", tmr |-> -1])
+/\ mtxAge = 0
+/\ clock = 0
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 2: <MCTick line 138, col 11 to line 138, col 66 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "none",
+  res |-> "none",
+  addr |-> 0,
+  outer |-> 0,
+  tcp |-> 0,
+  conn |-> NoConn,
+  age |-> 0,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 0,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "Holding",
+        ver |-> 1,
+        la |-> 1,
+        wap |-> FALSE,
+        op |-> "none",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 0,
+        wcert |-> FALSE,
+        beat |-> 4 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 1)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> NoActor, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Ready", conn |-> c1]
+/\ fout = <<>>
+/\ cmode = (c1 :> "answering" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "idle", tmr |-> -1])
+/\ mtxAge = 0
+/\ clock = 1
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 3: <MCTick line 138, col 11 to line 138, col 66 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "none",
+  res |-> "none",
+  addr |-> 0,
+  outer |-> 0,
+  tcp |-> 0,
+  conn |-> NoConn,
+  age |-> 0,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 0,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "Holding",
+        ver |-> 1,
+        la |-> 2,
+        wap |-> FALSE,
+        op |-> "none",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 0,
+        wcert |-> FALSE,
+        beat |-> 3 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 2)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> NoActor, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Ready", conn |-> c1]
+/\ fout = <<>>
+/\ cmode = (c1 :> "answering" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "idle", tmr |-> -1])
+/\ mtxAge = 0
+/\ clock = 2
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 4: <MCTick line 138, col 11 to line 138, col 66 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "none",
+  res |-> "none",
+  addr |-> 0,
+  outer |-> 0,
+  tcp |-> 0,
+  conn |-> NoConn,
+  age |-> 0,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 0,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "Holding",
+        ver |-> 1,
+        la |-> 3,
+        wap |-> FALSE,
+        op |-> "none",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 0,
+        wcert |-> FALSE,
+        beat |-> 2 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 3)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> NoActor, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Ready", conn |-> c1]
+/\ fout = <<>>
+/\ cmode = (c1 :> "answering" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "idle", tmr |-> -1])
+/\ mtxAge = 0
+/\ clock = 3
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 5: <MCTick line 138, col 11 to line 138, col 66 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "none",
+  res |-> "none",
+  addr |-> 0,
+  outer |-> 0,
+  tcp |-> 0,
+  conn |-> NoConn,
+  age |-> 0,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 0,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "Holding",
+        ver |-> 1,
+        la |-> 4,
+        wap |-> FALSE,
+        op |-> "none",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 0,
+        wcert |-> FALSE,
+        beat |-> 1 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 4)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> NoActor, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Ready", conn |-> c1]
+/\ fout = <<>>
+/\ cmode = (c1 :> "answering" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "idle", tmr |-> -1])
+/\ mtxAge = 0
+/\ clock = 4
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 6: <MCTick line 138, col 11 to line 138, col 66 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "none",
+  res |-> "none",
+  addr |-> 0,
+  outer |-> 0,
+  tcp |-> 0,
+  conn |-> NoConn,
+  age |-> 0,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 0,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "Holding",
+        ver |-> 1,
+        la |-> 5,
+        wap |-> FALSE,
+        op |-> "none",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 0,
+        wcert |-> FALSE,
+        beat |-> 0 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 5)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> NoActor, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Ready", conn |-> c1]
+/\ fout = <<>>
+/\ cmode = (c1 :> "answering" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "idle", tmr |-> -1])
+/\ mtxAge = 0
+/\ clock = 5
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 7: <MCHolderRenew(k1) line 113, col 21 to line 113, col 50 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "none",
+  res |-> "none",
+  addr |-> 0,
+  outer |-> 0,
+  tcp |-> 0,
+  conn |-> NoConn,
+  age |-> 0,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 0,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "Renewing",
+        ver |-> 1,
+        la |-> 5,
+        wap |-> FALSE,
+        op |-> "cas",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 0,
+        wcert |-> FALSE,
+        beat |-> 5 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 5)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> NoActor, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Ready", conn |-> c1]
+/\ fout = <<>>
+/\ cmode = (c1 :> "answering" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "perform", tmr |-> -1])
+/\ mtxAge = 0
+/\ clock = 5
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 8: <MCHolderPerform(k1) line 114, col 23 to line 114, col 54 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "none",
+  res |-> "none",
+  addr |-> 0,
+  outer |-> 0,
+  tcp |-> 0,
+  conn |-> NoConn,
+  age |-> 0,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 0,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "Renewing",
+        ver |-> 1,
+        la |-> 5,
+        wap |-> FALSE,
+        op |-> "cas",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 0,
+        wcert |-> FALSE,
+        beat |-> 5 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 5)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> k1, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Ready", conn |-> c1]
+/\ fout = <<>>
+/\ cmode = (c1 :> "answering" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "wait", tmr |-> 2])
+/\ mtxAge = 0
+/\ clock = 5
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 9: <MCConnLost(c1) line 81, col 24 to line 81, col 76 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "none",
+  res |-> "none",
+  addr |-> 0,
+  outer |-> 0,
+  tcp |-> 0,
+  conn |-> NoConn,
+  age |-> 0,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "Renewing",
+        ver |-> 1,
+        la |-> 5,
+        wap |-> FALSE,
+        op |-> "cas",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 0,
+        wcert |-> FALSE,
+        beat |-> 5 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 5)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> k1, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Ready", conn |-> c1]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "wait", tmr |-> 2])
+/\ mtxAge = 0
+/\ clock = 5
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 10: <MCSlotCheckSpawn(k1) line 101, col 24 to line 101, col 56 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "creds",
+  res |-> "none",
+  addr |-> 0,
+  outer |-> 0,
+  tcp |-> 0,
+  conn |-> NoConn,
+  age |-> 0,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "Renewing",
+        ver |-> 1,
+        la |-> 5,
+        wap |-> FALSE,
+        op |-> "cas",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 0,
+        wcert |-> FALSE,
+        beat |-> 5 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 5)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> k1, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "conn", tmr |-> 2])
+/\ mtxAge = 0
+/\ clock = 5
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 11: <MCConnectToken line 131, col 19 to line 131, col 46 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 10,
+  tcp |-> 10,
+  conn |-> NoConn,
+  age |-> 0,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "Renewing",
+        ver |-> 1,
+        la |-> 5,
+        wap |-> FALSE,
+        op |-> "cas",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 0,
+        wcert |-> FALSE,
+        beat |-> 5 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 5)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> k1, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "conn", tmr |-> 2])
+/\ mtxAge = 0
+/\ clock = 5
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 12: <MCTick line 138, col 11 to line 138, col 66 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 9,
+  tcp |-> 9,
+  conn |-> NoConn,
+  age |-> 1,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "Renewing",
+        ver |-> 1,
+        la |-> 6,
+        wap |-> FALSE,
+        op |-> "cas",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 1,
+        wcert |-> FALSE,
+        beat |-> 4 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 6)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> k1, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "conn", tmr |-> 1])
+/\ mtxAge = 1
+/\ clock = 6
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 13: <MCTick line 138, col 11 to line 138, col 66 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 8,
+  tcp |-> 8,
+  conn |-> NoConn,
+  age |-> 2,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "Renewing",
+        ver |-> 1,
+        la |-> 7,
+        wap |-> FALSE,
+        op |-> "cas",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 2,
+        wcert |-> FALSE,
+        beat |-> 3 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 7)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> k1, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "conn", tmr |-> 0])
+/\ mtxAge = 2
+/\ clock = 7
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 14: <MCHolderRpcTimeout(k1) line 118, col 26 to line 118, col 60 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 8,
+  tcp |-> 8,
+  conn |-> NoConn,
+  age |-> 2,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 7,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 2,
+        wcert |-> FALSE,
+        beat |-> 3 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 7)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> NoActor, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "perform", tmr |-> -1])
+/\ mtxAge = 0
+/\ clock = 7
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 15: <MCHolderPerform(k1) line 114, col 23 to line 114, col 54 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 8,
+  tcp |-> 8,
+  conn |-> NoConn,
+  age |-> 2,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 7,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 2,
+        wcert |-> FALSE,
+        beat |-> 3 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 7)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> k1, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "wait", tmr |-> 2])
+/\ mtxAge = 0
+/\ clock = 7
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 16: <MCSlotCheckConnecting(k1) line 102, col 29 to line 102, col 66 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 8,
+  tcp |-> 8,
+  conn |-> NoConn,
+  age |-> 2,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 7,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 2,
+        wcert |-> FALSE,
+        beat |-> 3 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 7)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> k1, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "conn", tmr |-> 2])
+/\ mtxAge = 0
+/\ clock = 7
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 17: <MCTick line 138, col 11 to line 138, col 66 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 7,
+  tcp |-> 7,
+  conn |-> NoConn,
+  age |-> 3,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 8,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 3,
+        wcert |-> FALSE,
+        beat |-> 2 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 8)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> k1, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "conn", tmr |-> 1])
+/\ mtxAge = 1
+/\ clock = 8
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 18: <MCTick line 138, col 11 to line 138, col 66 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 6,
+  tcp |-> 6,
+  conn |-> NoConn,
+  age |-> 4,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 9,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 4,
+        wcert |-> FALSE,
+        beat |-> 1 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 9)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> k1, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "conn", tmr |-> 0])
+/\ mtxAge = 2
+/\ clock = 9
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 19: <MCHolderRpcTimeout(k1) line 118, col 26 to line 118, col 60 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 6,
+  tcp |-> 6,
+  conn |-> NoConn,
+  age |-> 4,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 9,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 4,
+        wcert |-> FALSE,
+        beat |-> 1 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 9)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> NoActor, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "backoff", tmr |-> 1])
+/\ mtxAge = 0
+/\ clock = 9
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 20: <MCTick line 138, col 11 to line 138, col 66 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 5,
+  tcp |-> 5,
+  conn |-> NoConn,
+  age |-> 5,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 10,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 5,
+        wcert |-> FALSE,
+        beat |-> 0 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 10)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> NoActor, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "backoff", tmr |-> 0])
+/\ mtxAge = 0
+/\ clock = 10
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 21: <MCHolderBackoffDone(k1) line 119, col 27 to line 119, col 62 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 5,
+  tcp |-> 5,
+  conn |-> NoConn,
+  age |-> 5,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 10,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 5,
+        wcert |-> FALSE,
+        beat |-> 0 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 10)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> NoActor, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "perform", tmr |-> -1])
+/\ mtxAge = 0
+/\ clock = 10
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 22: <MCHolderPerform(k1) line 114, col 23 to line 114, col 54 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 5,
+  tcp |-> 5,
+  conn |-> NoConn,
+  age |-> 5,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 10,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 5,
+        wcert |-> FALSE,
+        beat |-> 0 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 10)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> k1, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "wait", tmr |-> 2])
+/\ mtxAge = 0
+/\ clock = 10
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 23: <MCSlotCheckConnecting(k1) line 102, col 29 to line 102, col 66 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 5,
+  tcp |-> 5,
+  conn |-> NoConn,
+  age |-> 5,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 10,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 5,
+        wcert |-> FALSE,
+        beat |-> 0 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 10)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> k1, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "conn", tmr |-> 2])
+/\ mtxAge = 0
+/\ clock = 10
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 24: <MCTick line 138, col 11 to line 138, col 66 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 4,
+  tcp |-> 4,
+  conn |-> NoConn,
+  age |-> 6,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 11,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 6,
+        wcert |-> FALSE,
+        beat |-> -1 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 11)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> k1, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "conn", tmr |-> 1])
+/\ mtxAge = 1
+/\ clock = 11
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 25: <MCTick line 138, col 11 to line 138, col 66 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 3,
+  tcp |-> 3,
+  conn |-> NoConn,
+  age |-> 7,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 12,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 7,
+        wcert |-> FALSE,
+        beat |-> -2 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 12)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> k1, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "conn", tmr |-> 0])
+/\ mtxAge = 2
+/\ clock = 12
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 26: <MCHolderRpcTimeout(k1) line 118, col 26 to line 118, col 60 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 3,
+  tcp |-> 3,
+  conn |-> NoConn,
+  age |-> 7,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 12,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 7,
+        wcert |-> FALSE,
+        beat |-> -2 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 12)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> NoActor, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "backoff", tmr |-> 1])
+/\ mtxAge = 0
+/\ clock = 12
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 27: <MCTick line 138, col 11 to line 138, col 66 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 2,
+  tcp |-> 2,
+  conn |-> NoConn,
+  age |-> 8,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 13,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 8,
+        wcert |-> FALSE,
+        beat |-> -3 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 13)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> NoActor, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "backoff", tmr |-> 0])
+/\ mtxAge = 0
+/\ clock = 13
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 28: <MCHolderBackoffDone(k1) line 119, col 27 to line 119, col 62 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 2,
+  tcp |-> 2,
+  conn |-> NoConn,
+  age |-> 8,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 13,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 8,
+        wcert |-> FALSE,
+        beat |-> -3 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 13)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> NoActor, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "perform", tmr |-> -1])
+/\ mtxAge = 0
+/\ clock = 13
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 29: <MCHolderPerform(k1) line 114, col 23 to line 114, col 54 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 2,
+  tcp |-> 2,
+  conn |-> NoConn,
+  age |-> 8,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 13,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 8,
+        wcert |-> FALSE,
+        beat |-> -3 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 13)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> k1, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "wait", tmr |-> 2])
+/\ mtxAge = 0
+/\ clock = 13
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 30: <MCSlotCheckConnecting(k1) line 102, col 29 to line 102, col 66 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 2,
+  tcp |-> 2,
+  conn |-> NoConn,
+  age |-> 8,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 13,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 8,
+        wcert |-> FALSE,
+        beat |-> -3 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 13)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> k1, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "conn", tmr |-> 2])
+/\ mtxAge = 0
+/\ clock = 13
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 31: <MCTick line 138, col 11 to line 138, col 66 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 1,
+  tcp |-> 1,
+  conn |-> NoConn,
+  age |-> 9,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 14,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 9,
+        wcert |-> FALSE,
+        beat |-> -4 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 14)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> k1, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "conn", tmr |-> 1])
+/\ mtxAge = 1
+/\ clock = 14
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 32: <MCTick line 138, col 11 to line 138, col 66 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 0,
+  tcp |-> 0,
+  conn |-> NoConn,
+  age |-> 10,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 15,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 10,
+        wcert |-> FALSE,
+        beat |-> -5 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 15)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> k1, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "conn", tmr |-> 0])
+/\ mtxAge = 2
+/\ clock = 15
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 33: <MCHolderRpcTimeout(k1) line 118, col 26 to line 118, col 60 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "tcp",
+  res |-> "none",
+  addr |-> 1,
+  outer |-> 0,
+  tcp |-> 0,
+  conn |-> NoConn,
+  age |-> 10,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 15,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 10,
+        wcert |-> FALSE,
+        beat |-> -5 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 15)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> NoActor, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "backoff", tmr |-> 2])
+/\ mtxAge = 0
+/\ clock = 15
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 34: <MCConnectTimeout line 136, col 21 to line 136, col 50 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "done",
+  res |-> "transient",
+  addr |-> 1,
+  outer |-> 0,
+  tcp |-> 0,
+  conn |-> NoConn,
+  age |-> 10,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 15,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 10,
+        wcert |-> FALSE,
+        beat |-> -5 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 15)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> NoActor, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "backoff", tmr |-> 2])
+/\ mtxAge = 0
+/\ clock = 15
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 35: <MCTick line 138, col 11 to line 138, col 66 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "done",
+  res |-> "transient",
+  addr |-> 1,
+  outer |-> 0,
+  tcp |-> 0,
+  conn |-> NoConn,
+  age |-> 10,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 16,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 11,
+        wcert |-> FALSE,
+        beat |-> -5 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 16)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> NoActor, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "backoff", tmr |-> 1])
+/\ mtxAge = 0
+/\ clock = 16
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 36: <MCTick line 138, col 11 to line 138, col 66 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "done",
+  res |-> "transient",
+  addr |-> 1,
+  outer |-> 0,
+  tcp |-> 0,
+  conn |-> NoConn,
+  age |-> 10,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 17,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 12,
+        wcert |-> FALSE,
+        beat |-> -5 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 17)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> NoActor, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "backoff", tmr |-> 0])
+/\ mtxAge = 0
+/\ clock = 17
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 37: <MCHolderBackoffDone(k1) line 119, col 27 to line 119, col 62 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "done",
+  res |-> "transient",
+  addr |-> 1,
+  outer |-> 0,
+  tcp |-> 0,
+  conn |-> NoConn,
+  age |-> 10,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 17,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 12,
+        wcert |-> FALSE,
+        beat |-> -5 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 17)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> NoActor, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "perform", tmr |-> -1])
+/\ mtxAge = 0
+/\ clock = 17
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 38: <MCHolderPerform(k1) line 114, col 23 to line 114, col 54 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "done",
+  res |-> "transient",
+  addr |-> 1,
+  outer |-> 0,
+  tcp |-> 0,
+  conn |-> NoConn,
+  age |-> 10,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 17,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 12,
+        wcert |-> FALSE,
+        beat |-> -5 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 17)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> k1, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "wait", tmr |-> 2])
+/\ mtxAge = 0
+/\ clock = 17
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 39: <MCSlotCheckConnecting(k1) line 102, col 29 to line 102, col 66 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "done",
+  res |-> "transient",
+  addr |-> 1,
+  outer |-> 0,
+  tcp |-> 0,
+  conn |-> NoConn,
+  age |-> 10,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 17,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 12,
+        wcert |-> FALSE,
+        beat |-> -5 ] )
+/\ ho = [err |-> "none", left |-> 0, fails |-> 0]
+/\ rowAge = (k1 :> 17)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> k1, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Connecting", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "conn", tmr |-> 2])
+/\ mtxAge = 0
+/\ clock = 17
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 40: <MCConnectHandleErr(k1) line 105, col 26 to line 105, col 60 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "none",
+  res |-> "none",
+  addr |-> 0,
+  outer |-> 0,
+  tcp |-> 0,
+  conn |-> NoConn,
+  age |-> 0,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 17,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 12,
+        wcert |-> FALSE,
+        beat |-> -5 ] )
+/\ ho = [err |-> "transient", left |-> 0, fails |-> 1]
+/\ rowAge = (k1 :> 17)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> NoActor, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Empty", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "backoff", tmr |-> 1])
+/\ mtxAge = 0
+/\ clock = 17
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 41: <MCTick line 138, col 11 to line 138, col 66 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "none",
+  res |-> "none",
+  addr |-> 0,
+  outer |-> 0,
+  tcp |-> 0,
+  conn |-> NoConn,
+  age |-> 0,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Held",
+        cs |-> "RenewResolving",
+        ver |-> 1,
+        la |-> 18,
+        wap |-> FALSE,
+        op |-> "read",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 13,
+        wcert |-> FALSE,
+        beat |-> -5 ] )
+/\ ho = [err |-> "transient", left |-> 0, fails |-> 1]
+/\ rowAge = (k1 :> 18)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> NoActor, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Empty", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "backoff", tmr |-> 0])
+/\ mtxAge = 0
+/\ clock = 18
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+State 42: <MCHolderBackoffDone(k1) line 119, col 27 to line 119, col 62 of module MC>
+/\ ans = ( k1 :>
+      [ res |-> "none",
+        rows |-> 0,
+        cls |-> "none",
+        rec |->
+            [ wr |-> "none",
+              ver |-> 0,
+              owner |-> "none",
+              fence |-> 0,
+              rel |-> FALSE ] ] )
+/\ cq = (c1 :> <<>> @@ c2 :> <<>> @@ c3 :> <<>>)
+/\ ct = [ stage |-> "none",
+  res |-> "none",
+  addr |-> 0,
+  outer |-> 0,
+  tcp |-> 0,
+  conn |-> NoConn,
+  age |-> 0,
+  credsStuck |-> FALSE,
+  tlsStuck |-> FALSE ]
+/\ fc = [ silent |-> 0,
+  resume |-> 0,
+  lost |-> 1,
+  err |-> 0,
+  drop |-> 0,
+  cdrop |-> 0,
+  cstall |-> 0,
+  cresume |-> 0,
+  cfail |-> 0,
+  tstall |-> 0,
+  trefuse |-> 0,
+  takeover |-> 0,
+  reads |-> 0 ]
+/\ fd = <<>>
+/\ cdisc = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE)
+/\ gh = [everOk |-> FALSE, p3 |-> FALSE, occ |-> FALSE, cas |-> FALSE]
+/\ hd = ( k1 :>
+      [ st |-> "Expired",
+        cs |-> "Idle",
+        ver |-> 1,
+        la |-> 18,
+        wap |-> FALSE,
+        op |-> "none",
+        pend |-> FALSE,
+        pa |-> 0,
+        ca |-> 13,
+        wcert |-> FALSE,
+        beat |-> -5 ] )
+/\ ho = [err |-> "transient", left |-> 0, fails |-> 1]
+/\ rowAge = (k1 :> 18)
+/\ row = (k1 :> [wr |-> "stale", ver |-> 1, owner |-> "me", fence |-> 1, rel |-> FALSE])
+/\ mx = [h |-> NoActor, q |-> <<>>]
+/\ envf = [stuck |-> 0, other |-> 0]
+/\ slot = [st |-> "Empty", conn |-> NoConn]
+/\ fout = <<>>
+/\ cmode = (c1 :> "closed" @@ c2 :> "free" @@ c3 :> "free")
+/\ rq = (k1 :> [conn |-> NoConn, pc |-> "end", tmr |-> -1])
+/\ mtxAge = 0
+/\ clock = 18
+/\ fcomm = <<>>
+/\ stx = ( c1 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c2 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] @@
+  c3 :>
+      [ n |-> 0,
+        txo |-> NoActor,
+        key |-> NoKey,
+        open |-> FALSE,
+        failed |-> FALSE,
+        snap |-> FALSE,
+        wrote |-> FALSE,
+        dirty |-> FALSE ] )
+
+720 states generated, 574 distinct states found, 33 states left on queue.
+The depth of the complete state graph search is 44.
+Checkpointing of run /home/ubuntu/lease-client-20261205/runs/lc-e-e45b920-dsql/scratch/tlc-states-Y52Avt/26-12-06-14-20-38.428
+Checkpointing completed at (2026-12-06 14:20:40)
+Finished in 01s at (2026-12-06 14:20:40)
+Trace exploration spec path: ./MC_TTrace_1796566838.tla

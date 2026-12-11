@@ -1,0 +1,1627 @@
+TLC2 Version 2026.11.26.020825 (rev: 1138302)
+Running breadth-first search Model-Checking with fp 51 and seed -449807279036806564 with 1 worker on 96 cores with 1963MB heap and 2048MB offheap memory [pid: 2051896] (Linux 6.8.0-1044-azure amd64, Ubuntu 21.0.13.1 64bit, OffHeapDiskFPSet, DiskStateQueue).
+Parsing file /home/ubuntu/lease-client-20261205/specular-6137913d/runs/lc-d-open-head-r2/lease-client/.specular-output/spec/MC.tla
+Parsing file /home/ubuntu/lease-client-20261205/specular-6137913d/runs/lc-d-open-head-r2/lease-client/.specular-output/spec/base.tla
+Parsing file /tmp/tlc-5858941923282763868/_TLCTrace.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /home/ubuntu/lease-client-20261205/specular-6137913d/runs/lc-d-open-head-r2/lease-client/.specular-output/spec/LockCore.tla
+Parsing file /tmp/tlc-5858941923282763868/Integers.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-5858941923282763868/Sequences.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-5858941923282763868/FiniteSets.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-5858941923282763868/TLC.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-5858941923282763868/Naturals.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-5858941923282763868/TLCExt.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module LockCore
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module base
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module MC
+Linting of module LockCore
+Linting of module base
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module MC
+Starting... (2026-12-05 23:50:31)
+Warning: The set Key has been defined to be a symmetry set but contains less than two elements.
+(Use the -nowarning option to disable this warning.)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-05 23:50:32.
+Error: Invariant GuardGoneAfterHeld is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ rec = ( k1 :>
+      [ owner |-> Nobody,
+        fence |-> 0,
+        version |-> 0,
+        released |-> TRUE,
+        writer |-> 0 ] )
+/\ drv = ( <<c1, k1>> :>
+      [ mode |-> "none",
+        pc |-> "none",
+        t0 |-> 0,
+        until |-> 0,
+        reply |-> FALSE,
+        closed |-> FALSE,
+        nextBeat |-> 0,
+        result |-> "none" ] )
+/\ req = ( <<c1, k1>> :>
+      [ kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        stage |-> "idle",
+        res |-> "none",
+        resRec |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        slow |-> FALSE,
+        attempts |-> 0,
+        applied |-> FALSE,
+        rejected |-> FALSE,
+        sent |-> FALSE ] )
+/\ core = (<<c1, k1>> :> [release |-> FALSE, st |-> "Idle", fence |-> 0, version |-> 0, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ takeover = (k1 :> [armed |-> FALSE, at |-> 0])
+/\ watch = (<<c1, k1>> :> [closed |-> FALSE, val |-> "Held", ver |-> 0, seen |-> 0])
+/\ gs = ( <<c1, k1>> :>
+      [ first |-> "none",
+        ownFault |-> FALSE,
+        hardFault |-> FALSE,
+        hasFail |-> FALSE,
+        lastFail |-> 0,
+        hasNoAns |-> FALSE,
+        lastNoAns |-> 0,
+        hasBeat |-> FALSE,
+        lastBeat |-> 0,
+        beatOverdue |-> FALSE,
+        relSent |-> FALSE ] )
+/\ orphans = {}
+/\ active = (c1 :> {})
+/\ txn = (k1 :> {})
+/\ now = 0
+/\ terminal = (<<c1, k1>> :> "none")
+/\ crashed = {}
+/\ chan = ( <<c1, k1>> :>
+      [ st |-> "empty",
+        reply |-> "none",
+        rxClosed |-> FALSE,
+        drained |-> FALSE ] )
+/\ cnt = [ acquire |-> 0,
+  status |-> 0,
+  waitlost |-> 0,
+  release |-> 0,
+  fenced |-> 0,
+  delay |-> 0,
+  lose |-> 0,
+  reject |-> 0,
+  readfail |-> 0,
+  fatal |-> 0,
+  sdk |-> 0,
+  fencedfault |-> 0,
+  die |-> 0,
+  cancel |-> 0,
+  leasedrop |-> 0,
+  crash |-> 0,
+  connfail |-> 0,
+  connstall |-> 0,
+  connclose |-> 0,
+  wirestall |-> 0 ]
+/\ slot = ( c1 :>
+      [ st |-> "Empty",
+        closed |-> FALSE,
+        conn |-> "none",
+        ct0 |-> 0,
+        owner |-> {},
+        queue |-> <<>>,
+        notBefore |-> 0 ] )
+/\ thr = ( t1 :>
+      [ op |-> "idle",
+        pc |-> "none",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {},
+        snap |-> "none",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] @@
+  t2 :>
+      [ op |-> "idle",
+        pc |-> "none",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {},
+        snap |-> "none",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] )
+/\ flags = {}
+/\ maxHanded = (k1 :> 0)
+/\ mirror = (<<c1, k1>> :> [release |-> FALSE, st |-> "Idle", fence |-> 0, version |-> 0, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ nseq = (<<c1, k1>> :> 0)
+
+State 2: <MCAcquireStart(c1,k1,0) line 64, col 28 to line 64, col 85 of module MC>
+/\ rec = ( k1 :>
+      [ owner |-> Nobody,
+        fence |-> 0,
+        version |-> 0,
+        released |-> TRUE,
+        writer |-> 0 ] )
+/\ drv = ( <<c1, k1>> :>
+      [ mode |-> "acq",
+        pc |-> "perform",
+        t0 |-> 0,
+        until |-> 0,
+        reply |-> FALSE,
+        closed |-> FALSE,
+        nextBeat |-> 0,
+        result |-> "none" ] )
+/\ req = ( <<c1, k1>> :>
+      [ kind |-> "read",
+        expect |-> 0,
+        new |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        stage |-> "wire",
+        res |-> "none",
+        resRec |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        slow |-> FALSE,
+        attempts |-> 1,
+        applied |-> FALSE,
+        rejected |-> FALSE,
+        sent |-> TRUE ] )
+/\ core = (<<c1, k1>> :> [release |-> FALSE, st |-> "Reading", fence |-> 0, version |-> 0, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ takeover = (k1 :> [armed |-> FALSE, at |-> 0])
+/\ watch = (<<c1, k1>> :> [closed |-> FALSE, val |-> "Held", ver |-> 0, seen |-> 0])
+/\ gs = ( <<c1, k1>> :>
+      [ first |-> "none",
+        ownFault |-> FALSE,
+        hardFault |-> FALSE,
+        hasFail |-> FALSE,
+        lastFail |-> 0,
+        hasNoAns |-> FALSE,
+        lastNoAns |-> 0,
+        hasBeat |-> FALSE,
+        lastBeat |-> 0,
+        beatOverdue |-> FALSE,
+        relSent |-> FALSE ] )
+/\ orphans = {}
+/\ active = (c1 :> {k1})
+/\ txn = (k1 :> {})
+/\ now = 0
+/\ terminal = (<<c1, k1>> :> "none")
+/\ crashed = {}
+/\ chan = ( <<c1, k1>> :>
+      [ st |-> "empty",
+        reply |-> "none",
+        rxClosed |-> FALSE,
+        drained |-> FALSE ] )
+/\ cnt = [ acquire |-> 1,
+  status |-> 0,
+  waitlost |-> 0,
+  release |-> 0,
+  fenced |-> 0,
+  delay |-> 0,
+  lose |-> 0,
+  reject |-> 0,
+  readfail |-> 0,
+  fatal |-> 0,
+  sdk |-> 0,
+  fencedfault |-> 0,
+  die |-> 0,
+  cancel |-> 0,
+  leasedrop |-> 0,
+  crash |-> 0,
+  connfail |-> 0,
+  connstall |-> 0,
+  connclose |-> 0,
+  wirestall |-> 0 ]
+/\ slot = ( c1 :>
+      [ st |-> "Empty",
+        closed |-> FALSE,
+        conn |-> "none",
+        ct0 |-> 0,
+        owner |-> {},
+        queue |-> <<>>,
+        notBefore |-> 0 ] )
+/\ thr = ( t1 :>
+      [ op |-> "idle",
+        pc |-> "none",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {},
+        snap |-> "none",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] @@
+  t2 :>
+      [ op |-> "idle",
+        pc |-> "none",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {},
+        snap |-> "none",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] )
+/\ flags = {}
+/\ maxHanded = (k1 :> 0)
+/\ mirror = (<<c1, k1>> :> [release |-> FALSE, st |-> "Idle", fence |-> 0, version |-> 0, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ nseq = (<<c1, k1>> :> 0)
+
+State 3: <MCStoreApply(<<c1, k1>>) line 146, col 32 to line 146, col 61 of module MC>
+/\ rec = ( k1 :>
+      [ owner |-> Nobody,
+        fence |-> 0,
+        version |-> 0,
+        released |-> TRUE,
+        writer |-> 0 ] )
+/\ drv = ( <<c1, k1>> :>
+      [ mode |-> "acq",
+        pc |-> "perform",
+        t0 |-> 0,
+        until |-> 0,
+        reply |-> FALSE,
+        closed |-> FALSE,
+        nextBeat |-> 0,
+        result |-> "none" ] )
+/\ req = ( <<c1, k1>> :>
+      [ kind |-> "read",
+        expect |-> 0,
+        new |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        stage |-> "done",
+        res |-> "rec",
+        resRec |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        slow |-> FALSE,
+        attempts |-> 1,
+        applied |-> FALSE,
+        rejected |-> FALSE,
+        sent |-> TRUE ] )
+/\ core = (<<c1, k1>> :> [release |-> FALSE, st |-> "Reading", fence |-> 0, version |-> 0, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ takeover = (k1 :> [armed |-> FALSE, at |-> 0])
+/\ watch = (<<c1, k1>> :> [closed |-> FALSE, val |-> "Held", ver |-> 0, seen |-> 0])
+/\ gs = ( <<c1, k1>> :>
+      [ first |-> "none",
+        ownFault |-> FALSE,
+        hardFault |-> FALSE,
+        hasFail |-> FALSE,
+        lastFail |-> 0,
+        hasNoAns |-> FALSE,
+        lastNoAns |-> 0,
+        hasBeat |-> FALSE,
+        lastBeat |-> 0,
+        beatOverdue |-> FALSE,
+        relSent |-> FALSE ] )
+/\ orphans = {}
+/\ active = (c1 :> {k1})
+/\ txn = (k1 :> {})
+/\ now = 0
+/\ terminal = (<<c1, k1>> :> "none")
+/\ crashed = {}
+/\ chan = ( <<c1, k1>> :>
+      [ st |-> "empty",
+        reply |-> "none",
+        rxClosed |-> FALSE,
+        drained |-> FALSE ] )
+/\ cnt = [ acquire |-> 1,
+  status |-> 0,
+  waitlost |-> 0,
+  release |-> 0,
+  fenced |-> 0,
+  delay |-> 0,
+  lose |-> 0,
+  reject |-> 0,
+  readfail |-> 0,
+  fatal |-> 0,
+  sdk |-> 0,
+  fencedfault |-> 0,
+  die |-> 0,
+  cancel |-> 0,
+  leasedrop |-> 0,
+  crash |-> 0,
+  connfail |-> 0,
+  connstall |-> 0,
+  connclose |-> 0,
+  wirestall |-> 0 ]
+/\ slot = ( c1 :>
+      [ st |-> "Empty",
+        closed |-> FALSE,
+        conn |-> "none",
+        ct0 |-> 0,
+        owner |-> {},
+        queue |-> <<>>,
+        notBefore |-> 0 ] )
+/\ thr = ( t1 :>
+      [ op |-> "idle",
+        pc |-> "none",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {},
+        snap |-> "none",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] @@
+  t2 :>
+      [ op |-> "idle",
+        pc |-> "none",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {},
+        snap |-> "none",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] )
+/\ flags = {}
+/\ maxHanded = (k1 :> 0)
+/\ mirror = (<<c1, k1>> :> [release |-> FALSE, st |-> "Idle", fence |-> 0, version |-> 0, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ nseq = (<<c1, k1>> :> 0)
+
+State 4: <MCDrvPerformDone(<<c1, k1>>) line 126, col 27 to line 126, col 60 of module MC>
+/\ rec = ( k1 :>
+      [ owner |-> Nobody,
+        fence |-> 0,
+        version |-> 0,
+        released |-> TRUE,
+        writer |-> 0 ] )
+/\ drv = ( <<c1, k1>> :>
+      [ mode |-> "acq",
+        pc |-> "perform",
+        t0 |-> 0,
+        until |-> 0,
+        reply |-> FALSE,
+        closed |-> FALSE,
+        nextBeat |-> 0,
+        result |-> "none" ] )
+/\ req = ( <<c1, k1>> :>
+      [ kind |-> "cas",
+        expect |-> 0,
+        new |->
+            [ owner |-> c1,
+              fence |-> 1,
+              version |-> 1,
+              released |-> FALSE,
+              writer |-> 1 ],
+        stage |-> "wire",
+        res |-> "none",
+        resRec |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        slow |-> FALSE,
+        attempts |-> 1,
+        applied |-> FALSE,
+        rejected |-> FALSE,
+        sent |-> TRUE ] )
+/\ core = (<<c1, k1>> :> [release |-> FALSE, st |-> "Writing", fence |-> 1, version |-> 0, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 1], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ takeover = (k1 :> [armed |-> FALSE, at |-> 0])
+/\ watch = (<<c1, k1>> :> [closed |-> FALSE, val |-> "Held", ver |-> 0, seen |-> 0])
+/\ gs = ( <<c1, k1>> :>
+      [ first |-> "none",
+        ownFault |-> FALSE,
+        hardFault |-> FALSE,
+        hasFail |-> FALSE,
+        lastFail |-> 0,
+        hasNoAns |-> FALSE,
+        lastNoAns |-> 0,
+        hasBeat |-> FALSE,
+        lastBeat |-> 0,
+        beatOverdue |-> FALSE,
+        relSent |-> FALSE ] )
+/\ orphans = {}
+/\ active = (c1 :> {k1})
+/\ txn = (k1 :> {})
+/\ now = 0
+/\ terminal = (<<c1, k1>> :> "none")
+/\ crashed = {}
+/\ chan = ( <<c1, k1>> :>
+      [ st |-> "empty",
+        reply |-> "none",
+        rxClosed |-> FALSE,
+        drained |-> FALSE ] )
+/\ cnt = [ acquire |-> 1,
+  status |-> 0,
+  waitlost |-> 0,
+  release |-> 0,
+  fenced |-> 0,
+  delay |-> 0,
+  lose |-> 0,
+  reject |-> 0,
+  readfail |-> 0,
+  fatal |-> 0,
+  sdk |-> 0,
+  fencedfault |-> 0,
+  die |-> 0,
+  cancel |-> 0,
+  leasedrop |-> 0,
+  crash |-> 0,
+  connfail |-> 0,
+  connstall |-> 0,
+  connclose |-> 0,
+  wirestall |-> 0 ]
+/\ slot = ( c1 :>
+      [ st |-> "Empty",
+        closed |-> FALSE,
+        conn |-> "none",
+        ct0 |-> 0,
+        owner |-> {},
+        queue |-> <<>>,
+        notBefore |-> 0 ] )
+/\ thr = ( t1 :>
+      [ op |-> "idle",
+        pc |-> "none",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {},
+        snap |-> "none",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] @@
+  t2 :>
+      [ op |-> "idle",
+        pc |-> "none",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {},
+        snap |-> "none",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] )
+/\ flags = {}
+/\ maxHanded = (k1 :> 0)
+/\ mirror = (<<c1, k1>> :> [release |-> FALSE, st |-> "Idle", fence |-> 0, version |-> 0, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ nseq = (<<c1, k1>> :> 1)
+
+State 5: <MCStoreApply(<<c1, k1>>) line 146, col 32 to line 146, col 61 of module MC>
+/\ rec = ( k1 :>
+      [ owner |-> c1,
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> 1 ] )
+/\ drv = ( <<c1, k1>> :>
+      [ mode |-> "acq",
+        pc |-> "perform",
+        t0 |-> 0,
+        until |-> 0,
+        reply |-> FALSE,
+        closed |-> FALSE,
+        nextBeat |-> 0,
+        result |-> "none" ] )
+/\ req = ( <<c1, k1>> :>
+      [ kind |-> "cas",
+        expect |-> 0,
+        new |->
+            [ owner |-> c1,
+              fence |-> 1,
+              version |-> 1,
+              released |-> FALSE,
+              writer |-> 1 ],
+        stage |-> "done",
+        res |-> "ok",
+        resRec |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        slow |-> FALSE,
+        attempts |-> 1,
+        applied |-> TRUE,
+        rejected |-> FALSE,
+        sent |-> TRUE ] )
+/\ core = (<<c1, k1>> :> [release |-> FALSE, st |-> "Writing", fence |-> 1, version |-> 0, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 1], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ takeover = (k1 :> [armed |-> FALSE, at |-> 0])
+/\ watch = (<<c1, k1>> :> [closed |-> FALSE, val |-> "Held", ver |-> 0, seen |-> 0])
+/\ gs = ( <<c1, k1>> :>
+      [ first |-> "none",
+        ownFault |-> FALSE,
+        hardFault |-> FALSE,
+        hasFail |-> FALSE,
+        lastFail |-> 0,
+        hasNoAns |-> FALSE,
+        lastNoAns |-> 0,
+        hasBeat |-> FALSE,
+        lastBeat |-> 0,
+        beatOverdue |-> FALSE,
+        relSent |-> FALSE ] )
+/\ orphans = {}
+/\ active = (c1 :> {k1})
+/\ txn = (k1 :> {})
+/\ now = 0
+/\ terminal = (<<c1, k1>> :> "none")
+/\ crashed = {}
+/\ chan = ( <<c1, k1>> :>
+      [ st |-> "empty",
+        reply |-> "none",
+        rxClosed |-> FALSE,
+        drained |-> FALSE ] )
+/\ cnt = [ acquire |-> 1,
+  status |-> 0,
+  waitlost |-> 0,
+  release |-> 0,
+  fenced |-> 0,
+  delay |-> 0,
+  lose |-> 0,
+  reject |-> 0,
+  readfail |-> 0,
+  fatal |-> 0,
+  sdk |-> 0,
+  fencedfault |-> 0,
+  die |-> 0,
+  cancel |-> 0,
+  leasedrop |-> 0,
+  crash |-> 0,
+  connfail |-> 0,
+  connstall |-> 0,
+  connclose |-> 0,
+  wirestall |-> 0 ]
+/\ slot = ( c1 :>
+      [ st |-> "Empty",
+        closed |-> FALSE,
+        conn |-> "none",
+        ct0 |-> 0,
+        owner |-> {},
+        queue |-> <<>>,
+        notBefore |-> 0 ] )
+/\ thr = ( t1 :>
+      [ op |-> "idle",
+        pc |-> "none",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {},
+        snap |-> "none",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] @@
+  t2 :>
+      [ op |-> "idle",
+        pc |-> "none",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {},
+        snap |-> "none",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] )
+/\ flags = {}
+/\ maxHanded = (k1 :> 0)
+/\ mirror = (<<c1, k1>> :> [release |-> FALSE, st |-> "Idle", fence |-> 0, version |-> 0, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ nseq = (<<c1, k1>> :> 1)
+
+State 6: <MCDrvPerformDone(<<c1, k1>>) line 126, col 27 to line 126, col 60 of module MC>
+/\ rec = ( k1 :>
+      [ owner |-> c1,
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> 1 ] )
+/\ drv = ( <<c1, k1>> :>
+      [ mode |-> "hold",
+        pc |-> "spawned",
+        t0 |-> 0,
+        until |-> 0,
+        reply |-> FALSE,
+        closed |-> FALSE,
+        nextBeat |-> 0,
+        result |-> "none" ] )
+/\ req = ( <<c1, k1>> :>
+      [ kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        stage |-> "idle",
+        res |-> "none",
+        resRec |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        slow |-> FALSE,
+        attempts |-> 0,
+        applied |-> FALSE,
+        rejected |-> FALSE,
+        sent |-> FALSE ] )
+/\ core = (<<c1, k1>> :> [release |-> FALSE, st |-> "Holding", fence |-> 1, version |-> 1, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ takeover = (k1 :> [armed |-> FALSE, at |-> 0])
+/\ watch = (<<c1, k1>> :> [closed |-> FALSE, val |-> "Held", ver |-> 0, seen |-> 0])
+/\ gs = ( <<c1, k1>> :>
+      [ first |-> "none",
+        ownFault |-> FALSE,
+        hardFault |-> FALSE,
+        hasFail |-> FALSE,
+        lastFail |-> 0,
+        hasNoAns |-> FALSE,
+        lastNoAns |-> 0,
+        hasBeat |-> FALSE,
+        lastBeat |-> 0,
+        beatOverdue |-> FALSE,
+        relSent |-> FALSE ] )
+/\ orphans = {}
+/\ active = (c1 :> {k1})
+/\ txn = (k1 :> {})
+/\ now = 0
+/\ terminal = (<<c1, k1>> :> "none")
+/\ crashed = {}
+/\ chan = ( <<c1, k1>> :>
+      [ st |-> "empty",
+        reply |-> "none",
+        rxClosed |-> FALSE,
+        drained |-> FALSE ] )
+/\ cnt = [ acquire |-> 1,
+  status |-> 0,
+  waitlost |-> 0,
+  release |-> 0,
+  fenced |-> 0,
+  delay |-> 0,
+  lose |-> 0,
+  reject |-> 0,
+  readfail |-> 0,
+  fatal |-> 0,
+  sdk |-> 0,
+  fencedfault |-> 0,
+  die |-> 0,
+  cancel |-> 0,
+  leasedrop |-> 0,
+  crash |-> 0,
+  connfail |-> 0,
+  connstall |-> 0,
+  connclose |-> 0,
+  wirestall |-> 0 ]
+/\ slot = ( c1 :>
+      [ st |-> "Empty",
+        closed |-> FALSE,
+        conn |-> "none",
+        ct0 |-> 0,
+        owner |-> {},
+        queue |-> <<>>,
+        notBefore |-> 0 ] )
+/\ thr = ( t1 :>
+      [ op |-> "idle",
+        pc |-> "none",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {},
+        snap |-> "none",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] @@
+  t2 :>
+      [ op |-> "idle",
+        pc |-> "none",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {},
+        snap |-> "none",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] )
+/\ flags = {}
+/\ maxHanded = (k1 :> 1)
+/\ mirror = (<<c1, k1>> :> [release |-> FALSE, st |-> "Holding", fence |-> 1, version |-> 1, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ nseq = (<<c1, k1>> :> 1)
+
+State 7: <MCStatusBegin(t1,<<c1, k1>>) line 65, col 28 to line 65, col 79 of module MC>
+/\ rec = ( k1 :>
+      [ owner |-> c1,
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> 1 ] )
+/\ drv = ( <<c1, k1>> :>
+      [ mode |-> "hold",
+        pc |-> "spawned",
+        t0 |-> 0,
+        until |-> 0,
+        reply |-> FALSE,
+        closed |-> FALSE,
+        nextBeat |-> 0,
+        result |-> "none" ] )
+/\ req = ( <<c1, k1>> :>
+      [ kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        stage |-> "idle",
+        res |-> "none",
+        resRec |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        slow |-> FALSE,
+        attempts |-> 0,
+        applied |-> FALSE,
+        rejected |-> FALSE,
+        sent |-> FALSE ] )
+/\ core = (<<c1, k1>> :> [release |-> FALSE, st |-> "Holding", fence |-> 1, version |-> 1, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ takeover = (k1 :> [armed |-> FALSE, at |-> 0])
+/\ watch = (<<c1, k1>> :> [closed |-> FALSE, val |-> "Held", ver |-> 0, seen |-> 0])
+/\ gs = ( <<c1, k1>> :>
+      [ first |-> "none",
+        ownFault |-> FALSE,
+        hardFault |-> FALSE,
+        hasFail |-> FALSE,
+        lastFail |-> 0,
+        hasNoAns |-> FALSE,
+        lastNoAns |-> 0,
+        hasBeat |-> FALSE,
+        lastBeat |-> 0,
+        beatOverdue |-> FALSE,
+        relSent |-> FALSE ] )
+/\ orphans = {}
+/\ active = (c1 :> {k1})
+/\ txn = (k1 :> {})
+/\ now = 0
+/\ terminal = (<<c1, k1>> :> "none")
+/\ crashed = {}
+/\ chan = ( <<c1, k1>> :>
+      [ st |-> "empty",
+        reply |-> "none",
+        rxClosed |-> FALSE,
+        drained |-> FALSE ] )
+/\ cnt = [ acquire |-> 1,
+  status |-> 1,
+  waitlost |-> 0,
+  release |-> 0,
+  fenced |-> 0,
+  delay |-> 0,
+  lose |-> 0,
+  reject |-> 0,
+  readfail |-> 0,
+  fatal |-> 0,
+  sdk |-> 0,
+  fencedfault |-> 0,
+  die |-> 0,
+  cancel |-> 0,
+  leasedrop |-> 0,
+  crash |-> 0,
+  connfail |-> 0,
+  connstall |-> 0,
+  connclose |-> 0,
+  wirestall |-> 0 ]
+/\ slot = ( c1 :>
+      [ st |-> "Empty",
+        closed |-> FALSE,
+        conn |-> "none",
+        ct0 |-> 0,
+        owner |-> {},
+        queue |-> <<>>,
+        notBefore |-> 0 ] )
+/\ thr = ( t1 :>
+      [ op |-> "status",
+        pc |-> "fin",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {<<c1, k1>>},
+        snap |-> "Held",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] @@
+  t2 :>
+      [ op |-> "idle",
+        pc |-> "none",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {},
+        snap |-> "none",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] )
+/\ flags = {}
+/\ maxHanded = (k1 :> 1)
+/\ mirror = (<<c1, k1>> :> [release |-> FALSE, st |-> "Holding", fence |-> 1, version |-> 1, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ nseq = (<<c1, k1>> :> 1)
+
+State 8: <MCHolderDies(<<c1, k1>>) line 85, col 27 to line 85, col 68 of module MC>
+/\ rec = ( k1 :>
+      [ owner |-> c1,
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> 1 ] )
+/\ drv = ( <<c1, k1>> :>
+      [ mode |-> "hold",
+        pc |-> "x_dropwatch",
+        t0 |-> 0,
+        until |-> 0,
+        reply |-> FALSE,
+        closed |-> FALSE,
+        nextBeat |-> 0,
+        result |-> "Died" ] )
+/\ req = ( <<c1, k1>> :>
+      [ kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        stage |-> "idle",
+        res |-> "none",
+        resRec |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        slow |-> FALSE,
+        attempts |-> 0,
+        applied |-> FALSE,
+        rejected |-> FALSE,
+        sent |-> FALSE ] )
+/\ core = (<<c1, k1>> :> [release |-> FALSE, st |-> "Holding", fence |-> 1, version |-> 1, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ takeover = (k1 :> [armed |-> FALSE, at |-> 0])
+/\ watch = (<<c1, k1>> :> [closed |-> FALSE, val |-> "Held", ver |-> 0, seen |-> 0])
+/\ gs = ( <<c1, k1>> :>
+      [ first |-> "none",
+        ownFault |-> FALSE,
+        hardFault |-> FALSE,
+        hasFail |-> FALSE,
+        lastFail |-> 0,
+        hasNoAns |-> FALSE,
+        lastNoAns |-> 0,
+        hasBeat |-> FALSE,
+        lastBeat |-> 0,
+        beatOverdue |-> FALSE,
+        relSent |-> FALSE ] )
+/\ orphans = {}
+/\ active = (c1 :> {k1})
+/\ txn = (k1 :> {})
+/\ now = 0
+/\ terminal = (<<c1, k1>> :> "none")
+/\ crashed = {}
+/\ chan = ( <<c1, k1>> :>
+      [ st |-> "empty",
+        reply |-> "none",
+        rxClosed |-> FALSE,
+        drained |-> FALSE ] )
+/\ cnt = [ acquire |-> 1,
+  status |-> 1,
+  waitlost |-> 0,
+  release |-> 0,
+  fenced |-> 0,
+  delay |-> 0,
+  lose |-> 0,
+  reject |-> 0,
+  readfail |-> 0,
+  fatal |-> 0,
+  sdk |-> 0,
+  fencedfault |-> 0,
+  die |-> 1,
+  cancel |-> 0,
+  leasedrop |-> 0,
+  crash |-> 0,
+  connfail |-> 0,
+  connstall |-> 0,
+  connclose |-> 0,
+  wirestall |-> 0 ]
+/\ slot = ( c1 :>
+      [ st |-> "Empty",
+        closed |-> FALSE,
+        conn |-> "none",
+        ct0 |-> 0,
+        owner |-> {},
+        queue |-> <<>>,
+        notBefore |-> 0 ] )
+/\ thr = ( t1 :>
+      [ op |-> "status",
+        pc |-> "fin",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {<<c1, k1>>},
+        snap |-> "Held",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] @@
+  t2 :>
+      [ op |-> "idle",
+        pc |-> "none",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {},
+        snap |-> "none",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] )
+/\ flags = {}
+/\ maxHanded = (k1 :> 1)
+/\ mirror = (<<c1, k1>> :> [release |-> FALSE, st |-> "Holding", fence |-> 1, version |-> 1, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ nseq = (<<c1, k1>> :> 1)
+
+State 9: <MCHolderExitStep(<<c1, k1>>) line 137, col 32 to line 137, col 65 of module MC>
+/\ rec = ( k1 :>
+      [ owner |-> c1,
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> 1 ] )
+/\ drv = ( <<c1, k1>> :>
+      [ mode |-> "hold",
+        pc |-> "x_rxclose",
+        t0 |-> 0,
+        until |-> 0,
+        reply |-> FALSE,
+        closed |-> FALSE,
+        nextBeat |-> 0,
+        result |-> "Died" ] )
+/\ req = ( <<c1, k1>> :>
+      [ kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        stage |-> "idle",
+        res |-> "none",
+        resRec |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        slow |-> FALSE,
+        attempts |-> 0,
+        applied |-> FALSE,
+        rejected |-> FALSE,
+        sent |-> FALSE ] )
+/\ core = (<<c1, k1>> :> [release |-> FALSE, st |-> "Holding", fence |-> 1, version |-> 1, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ takeover = (k1 :> [armed |-> FALSE, at |-> 0])
+/\ watch = (<<c1, k1>> :> [closed |-> TRUE, val |-> "Held", ver |-> 0, seen |-> 0])
+/\ gs = ( <<c1, k1>> :>
+      [ first |-> "none",
+        ownFault |-> FALSE,
+        hardFault |-> FALSE,
+        hasFail |-> FALSE,
+        lastFail |-> 0,
+        hasNoAns |-> FALSE,
+        lastNoAns |-> 0,
+        hasBeat |-> FALSE,
+        lastBeat |-> 0,
+        beatOverdue |-> FALSE,
+        relSent |-> FALSE ] )
+/\ orphans = {}
+/\ active = (c1 :> {k1})
+/\ txn = (k1 :> {})
+/\ now = 0
+/\ terminal = (<<c1, k1>> :> "none")
+/\ crashed = {}
+/\ chan = ( <<c1, k1>> :>
+      [ st |-> "empty",
+        reply |-> "none",
+        rxClosed |-> FALSE,
+        drained |-> FALSE ] )
+/\ cnt = [ acquire |-> 1,
+  status |-> 1,
+  waitlost |-> 0,
+  release |-> 0,
+  fenced |-> 0,
+  delay |-> 0,
+  lose |-> 0,
+  reject |-> 0,
+  readfail |-> 0,
+  fatal |-> 0,
+  sdk |-> 0,
+  fencedfault |-> 0,
+  die |-> 1,
+  cancel |-> 0,
+  leasedrop |-> 0,
+  crash |-> 0,
+  connfail |-> 0,
+  connstall |-> 0,
+  connclose |-> 0,
+  wirestall |-> 0 ]
+/\ slot = ( c1 :>
+      [ st |-> "Empty",
+        closed |-> FALSE,
+        conn |-> "none",
+        ct0 |-> 0,
+        owner |-> {},
+        queue |-> <<>>,
+        notBefore |-> 0 ] )
+/\ thr = ( t1 :>
+      [ op |-> "status",
+        pc |-> "fin",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {<<c1, k1>>},
+        snap |-> "Held",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] @@
+  t2 :>
+      [ op |-> "idle",
+        pc |-> "none",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {},
+        snap |-> "none",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] )
+/\ flags = {}
+/\ maxHanded = (k1 :> 1)
+/\ mirror = (<<c1, k1>> :> [release |-> FALSE, st |-> "Holding", fence |-> 1, version |-> 1, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ nseq = (<<c1, k1>> :> 1)
+
+State 10: <MCHolderExitStep(<<c1, k1>>) line 137, col 32 to line 137, col 65 of module MC>
+/\ rec = ( k1 :>
+      [ owner |-> c1,
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> 1 ] )
+/\ drv = ( <<c1, k1>> :>
+      [ mode |-> "hold",
+        pc |-> "x_rxdrain",
+        t0 |-> 0,
+        until |-> 0,
+        reply |-> FALSE,
+        closed |-> FALSE,
+        nextBeat |-> 0,
+        result |-> "Died" ] )
+/\ req = ( <<c1, k1>> :>
+      [ kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        stage |-> "idle",
+        res |-> "none",
+        resRec |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        slow |-> FALSE,
+        attempts |-> 0,
+        applied |-> FALSE,
+        rejected |-> FALSE,
+        sent |-> FALSE ] )
+/\ core = (<<c1, k1>> :> [release |-> FALSE, st |-> "Holding", fence |-> 1, version |-> 1, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ takeover = (k1 :> [armed |-> FALSE, at |-> 0])
+/\ watch = (<<c1, k1>> :> [closed |-> TRUE, val |-> "Held", ver |-> 0, seen |-> 0])
+/\ gs = ( <<c1, k1>> :>
+      [ first |-> "none",
+        ownFault |-> FALSE,
+        hardFault |-> FALSE,
+        hasFail |-> FALSE,
+        lastFail |-> 0,
+        hasNoAns |-> FALSE,
+        lastNoAns |-> 0,
+        hasBeat |-> FALSE,
+        lastBeat |-> 0,
+        beatOverdue |-> FALSE,
+        relSent |-> FALSE ] )
+/\ orphans = {}
+/\ active = (c1 :> {k1})
+/\ txn = (k1 :> {})
+/\ now = 0
+/\ terminal = (<<c1, k1>> :> "none")
+/\ crashed = {}
+/\ chan = ( <<c1, k1>> :>
+      [st |-> "empty", reply |-> "none", rxClosed |-> TRUE, drained |-> FALSE] )
+/\ cnt = [ acquire |-> 1,
+  status |-> 1,
+  waitlost |-> 0,
+  release |-> 0,
+  fenced |-> 0,
+  delay |-> 0,
+  lose |-> 0,
+  reject |-> 0,
+  readfail |-> 0,
+  fatal |-> 0,
+  sdk |-> 0,
+  fencedfault |-> 0,
+  die |-> 1,
+  cancel |-> 0,
+  leasedrop |-> 0,
+  crash |-> 0,
+  connfail |-> 0,
+  connstall |-> 0,
+  connclose |-> 0,
+  wirestall |-> 0 ]
+/\ slot = ( c1 :>
+      [ st |-> "Empty",
+        closed |-> FALSE,
+        conn |-> "none",
+        ct0 |-> 0,
+        owner |-> {},
+        queue |-> <<>>,
+        notBefore |-> 0 ] )
+/\ thr = ( t1 :>
+      [ op |-> "status",
+        pc |-> "fin",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {<<c1, k1>>},
+        snap |-> "Held",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] @@
+  t2 :>
+      [ op |-> "idle",
+        pc |-> "none",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {},
+        snap |-> "none",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] )
+/\ flags = {}
+/\ maxHanded = (k1 :> 1)
+/\ mirror = (<<c1, k1>> :> [release |-> FALSE, st |-> "Holding", fence |-> 1, version |-> 1, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ nseq = (<<c1, k1>> :> 1)
+
+State 11: <MCHolderExitStep(<<c1, k1>>) line 137, col 32 to line 137, col 65 of module MC>
+/\ rec = ( k1 :>
+      [ owner |-> c1,
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> 1 ] )
+/\ drv = ( <<c1, k1>> :>
+      [ mode |-> "hold",
+        pc |-> "x_complete",
+        t0 |-> 0,
+        until |-> 0,
+        reply |-> FALSE,
+        closed |-> FALSE,
+        nextBeat |-> 0,
+        result |-> "Died" ] )
+/\ req = ( <<c1, k1>> :>
+      [ kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        stage |-> "idle",
+        res |-> "none",
+        resRec |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        slow |-> FALSE,
+        attempts |-> 0,
+        applied |-> FALSE,
+        rejected |-> FALSE,
+        sent |-> FALSE ] )
+/\ core = (<<c1, k1>> :> [release |-> FALSE, st |-> "Holding", fence |-> 1, version |-> 1, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ takeover = (k1 :> [armed |-> FALSE, at |-> 0])
+/\ watch = (<<c1, k1>> :> [closed |-> TRUE, val |-> "Held", ver |-> 0, seen |-> 0])
+/\ gs = ( <<c1, k1>> :>
+      [ first |-> "none",
+        ownFault |-> FALSE,
+        hardFault |-> FALSE,
+        hasFail |-> FALSE,
+        lastFail |-> 0,
+        hasNoAns |-> FALSE,
+        lastNoAns |-> 0,
+        hasBeat |-> FALSE,
+        lastBeat |-> 0,
+        beatOverdue |-> FALSE,
+        relSent |-> FALSE ] )
+/\ orphans = {}
+/\ active = (c1 :> {k1})
+/\ txn = (k1 :> {})
+/\ now = 0
+/\ terminal = (<<c1, k1>> :> "none")
+/\ crashed = {}
+/\ chan = ( <<c1, k1>> :>
+      [st |-> "empty", reply |-> "none", rxClosed |-> TRUE, drained |-> TRUE] )
+/\ cnt = [ acquire |-> 1,
+  status |-> 1,
+  waitlost |-> 0,
+  release |-> 0,
+  fenced |-> 0,
+  delay |-> 0,
+  lose |-> 0,
+  reject |-> 0,
+  readfail |-> 0,
+  fatal |-> 0,
+  sdk |-> 0,
+  fencedfault |-> 0,
+  die |-> 1,
+  cancel |-> 0,
+  leasedrop |-> 0,
+  crash |-> 0,
+  connfail |-> 0,
+  connstall |-> 0,
+  connclose |-> 0,
+  wirestall |-> 0 ]
+/\ slot = ( c1 :>
+      [ st |-> "Empty",
+        closed |-> FALSE,
+        conn |-> "none",
+        ct0 |-> 0,
+        owner |-> {},
+        queue |-> <<>>,
+        notBefore |-> 0 ] )
+/\ thr = ( t1 :>
+      [ op |-> "status",
+        pc |-> "fin",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {<<c1, k1>>},
+        snap |-> "Held",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] @@
+  t2 :>
+      [ op |-> "idle",
+        pc |-> "none",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {},
+        snap |-> "none",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] )
+/\ flags = {}
+/\ maxHanded = (k1 :> 1)
+/\ mirror = (<<c1, k1>> :> [release |-> FALSE, st |-> "Holding", fence |-> 1, version |-> 1, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ nseq = (<<c1, k1>> :> 1)
+
+State 12: <MCHolderExitStep(<<c1, k1>>) line 137, col 32 to line 137, col 65 of module MC>
+/\ rec = ( k1 :>
+      [ owner |-> c1,
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> 1 ] )
+/\ drv = ( <<c1, k1>> :>
+      [ mode |-> "hold",
+        pc |-> "done",
+        t0 |-> 0,
+        until |-> 0,
+        reply |-> FALSE,
+        closed |-> FALSE,
+        nextBeat |-> 0,
+        result |-> "Died" ] )
+/\ req = ( <<c1, k1>> :>
+      [ kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        stage |-> "idle",
+        res |-> "none",
+        resRec |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        slow |-> FALSE,
+        attempts |-> 0,
+        applied |-> FALSE,
+        rejected |-> FALSE,
+        sent |-> FALSE ] )
+/\ core = (<<c1, k1>> :> [release |-> FALSE, st |-> "Holding", fence |-> 1, version |-> 1, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ takeover = (k1 :> [armed |-> FALSE, at |-> 0])
+/\ watch = (<<c1, k1>> :> [closed |-> TRUE, val |-> "Held", ver |-> 0, seen |-> 0])
+/\ gs = ( <<c1, k1>> :>
+      [ first |-> "none",
+        ownFault |-> FALSE,
+        hardFault |-> FALSE,
+        hasFail |-> FALSE,
+        lastFail |-> 0,
+        hasNoAns |-> FALSE,
+        lastNoAns |-> 0,
+        hasBeat |-> FALSE,
+        lastBeat |-> 0,
+        beatOverdue |-> FALSE,
+        relSent |-> FALSE ] )
+/\ orphans = {}
+/\ active = (c1 :> {k1})
+/\ txn = (k1 :> {})
+/\ now = 0
+/\ terminal = (<<c1, k1>> :> "none")
+/\ crashed = {}
+/\ chan = ( <<c1, k1>> :>
+      [st |-> "empty", reply |-> "none", rxClosed |-> TRUE, drained |-> TRUE] )
+/\ cnt = [ acquire |-> 1,
+  status |-> 1,
+  waitlost |-> 0,
+  release |-> 0,
+  fenced |-> 0,
+  delay |-> 0,
+  lose |-> 0,
+  reject |-> 0,
+  readfail |-> 0,
+  fatal |-> 0,
+  sdk |-> 0,
+  fencedfault |-> 0,
+  die |-> 1,
+  cancel |-> 0,
+  leasedrop |-> 0,
+  crash |-> 0,
+  connfail |-> 0,
+  connstall |-> 0,
+  connclose |-> 0,
+  wirestall |-> 0 ]
+/\ slot = ( c1 :>
+      [ st |-> "Empty",
+        closed |-> FALSE,
+        conn |-> "none",
+        ct0 |-> 0,
+        owner |-> {},
+        queue |-> <<>>,
+        notBefore |-> 0 ] )
+/\ thr = ( t1 :>
+      [ op |-> "status",
+        pc |-> "fin",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {<<c1, k1>>},
+        snap |-> "Held",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] @@
+  t2 :>
+      [ op |-> "idle",
+        pc |-> "none",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {},
+        snap |-> "none",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] )
+/\ flags = {}
+/\ maxHanded = (k1 :> 1)
+/\ mirror = (<<c1, k1>> :> [release |-> FALSE, st |-> "Holding", fence |-> 1, version |-> 1, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ nseq = (<<c1, k1>> :> 1)
+
+State 13: <MCStatusFinish(t1) line 153, col 30 to line 153, col 61 of module MC>
+/\ rec = ( k1 :>
+      [ owner |-> c1,
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> 1 ] )
+/\ drv = ( <<c1, k1>> :>
+      [ mode |-> "hold",
+        pc |-> "done",
+        t0 |-> 0,
+        until |-> 0,
+        reply |-> FALSE,
+        closed |-> FALSE,
+        nextBeat |-> 0,
+        result |-> "Died" ] )
+/\ req = ( <<c1, k1>> :>
+      [ kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        stage |-> "idle",
+        res |-> "none",
+        resRec |->
+            [ owner |-> Nobody,
+              fence |-> 0,
+              version |-> 0,
+              released |-> TRUE,
+              writer |-> 0 ],
+        slow |-> FALSE,
+        attempts |-> 0,
+        applied |-> FALSE,
+        rejected |-> FALSE,
+        sent |-> FALSE ] )
+/\ core = (<<c1, k1>> :> [release |-> FALSE, st |-> "Holding", fence |-> 1, version |-> 1, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ takeover = (k1 :> [armed |-> FALSE, at |-> 0])
+/\ watch = (<<c1, k1>> :> [closed |-> TRUE, val |-> "Held", ver |-> 0, seen |-> 0])
+/\ gs = ( <<c1, k1>> :>
+      [ first |-> "FailedStopped",
+        ownFault |-> FALSE,
+        hardFault |-> FALSE,
+        hasFail |-> FALSE,
+        lastFail |-> 0,
+        hasNoAns |-> FALSE,
+        lastNoAns |-> 0,
+        hasBeat |-> FALSE,
+        lastBeat |-> 0,
+        beatOverdue |-> FALSE,
+        relSent |-> FALSE ] )
+/\ orphans = {}
+/\ active = (c1 :> {k1})
+/\ txn = (k1 :> {})
+/\ now = 0
+/\ terminal = (<<c1, k1>> :> "none")
+/\ crashed = {}
+/\ chan = ( <<c1, k1>> :>
+      [st |-> "empty", reply |-> "none", rxClosed |-> TRUE, drained |-> TRUE] )
+/\ cnt = [ acquire |-> 1,
+  status |-> 1,
+  waitlost |-> 0,
+  release |-> 0,
+  fenced |-> 0,
+  delay |-> 0,
+  lose |-> 0,
+  reject |-> 0,
+  readfail |-> 0,
+  fatal |-> 0,
+  sdk |-> 0,
+  fencedfault |-> 0,
+  die |-> 1,
+  cancel |-> 0,
+  leasedrop |-> 0,
+  crash |-> 0,
+  connfail |-> 0,
+  connstall |-> 0,
+  connclose |-> 0,
+  wirestall |-> 0 ]
+/\ slot = ( c1 :>
+      [ st |-> "Empty",
+        closed |-> FALSE,
+        conn |-> "none",
+        ct0 |-> 0,
+        owner |-> {},
+        queue |-> <<>>,
+        notBefore |-> 0 ] )
+/\ thr = ( t1 :>
+      [ op |-> "idle",
+        pc |-> "none",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {},
+        snap |-> "none",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "FailedStopped" ] @@
+  t2 :>
+      [ op |-> "idle",
+        pc |-> "none",
+        t0 |-> 0,
+        applied |-> FALSE,
+        ss |-> {},
+        snap |-> "none",
+        h0 |-> "none",
+        g |-> 0,
+        snapv |-> 0,
+        stalled |-> FALSE,
+        n |-> 0,
+        out |-> "none" ] )
+/\ flags = {}
+/\ maxHanded = (k1 :> 1)
+/\ mirror = (<<c1, k1>> :> [release |-> FALSE, st |-> "Holding", fence |-> 1, version |-> 1, deadline |-> 0, lease_start |-> 0, cur |-> [at |-> 0, nonce |-> 0], obs |-> [version |-> 0, at |-> 0, has |-> FALSE, released |-> FALSE], pending |-> [at |-> 0, nonce |-> 0]])
+/\ nseq = (<<c1, k1>> :> 1)
+
+883 states generated, 459 distinct states found, 154 states left on queue.
+The depth of the complete state graph search is 13.
+Checkpointing of run /home/ubuntu/lease-client-20261205/runs/lc-d-open-head-r2/scratch/tlc-states-8tPonu/26-12-05-23-50-31.654
+Checkpointing completed at (2026-12-05 23:50:32)
+Finished in 00s at (2026-12-05 23:50:32)
+Trace exploration spec path: ./MC_TTrace_1796514631.tla

@@ -1,0 +1,1520 @@
+TLC2 Version 2026.11.26.020825 (rev: 1138302)
+Running breadth-first search Model-Checking with fp 124 and seed -6166031574204760503 with 4 workers on 96 cores with 3925MB heap and 8192MB offheap memory [pid: 3731876] (Linux 6.8.0-1044-azure amd64, Ubuntu 21.0.13.1 64bit, OffHeapDiskFPSet, DiskStateQueue).
+Parsing file /home/ubuntu/lease-client-20261205/specular-6137913d/runs/lc-b-blind-driver/lease-client/.specular-output/spec/MC.tla
+Parsing file /home/ubuntu/lease-client-20261205/specular-6137913d/runs/lc-b-blind-driver/lease-client/.specular-output/spec/base.tla
+Parsing file /tmp/tlc-10471074288777161723/_TLCTrace.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-10471074288777161723/Naturals.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-10471074288777161723/FiniteSets.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-10471074288777161723/TLC.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-10471074288777161723/Sequences.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-10471074288777161723/TLCExt.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-10471074288777161723/Integers.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module base
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module MC
+Linting of module base
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module MC
+Starting... (2026-12-05 09:58:56)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-05 09:58:57.
+Error: Invariant RetryDelayAtMostPeriod is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ orphans = {}
+/\ reqs = ( <<s1, "task">> :>
+      [ key |-> NoKey,
+        kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] @@
+  <<s1, "acq">> :>
+      [ key |-> NoKey,
+        kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] @@
+  <<s2, "task">> :>
+      [ key |-> NoKey,
+        kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] @@
+  <<s2, "acq">> :>
+      [ key |-> NoKey,
+        kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] @@
+  <<Monitor, "rd">> :>
+      [ key |-> NoKey,
+        kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] )
+/\ fc = [ unknown |-> 0,
+  transient |-> 0,
+  fatal |-> 0,
+  timeout |-> 0,
+  dropAcq |-> 0,
+  dropLease |-> 0,
+  shutdown |-> 0,
+  rRead |-> 0,
+  rTake |-> 0,
+  rRenew |-> 0,
+  rRel |-> 0,
+  reads |-> 0,
+  fenced |-> 0,
+  waitLost |-> 0,
+  rel |-> 0 ]
+/\ now = 0
+/\ task = ( s1 :>
+      [ midPoll |-> FALSE,
+        st |-> "None",
+        abortReq |-> FALSE,
+        reply |-> FALSE,
+        until |-> 0,
+        nextBeat |-> 0,
+        closed |-> FALSE,
+        sentAfterDrop |-> FALSE,
+        relWriteSent |-> FALSE,
+        relAccepted |-> FALSE,
+        renewAfterRel |-> FALSE ] @@
+  s2 :>
+      [ midPoll |-> FALSE,
+        st |-> "None",
+        abortReq |-> FALSE,
+        reply |-> FALSE,
+        until |-> 0,
+        nextBeat |-> 0,
+        closed |-> FALSE,
+        sentAfterDrop |-> FALSE,
+        relWriteSent |-> FALSE,
+        relAccepted |-> FALSE,
+        renewAfterRel |-> FALSE ] )
+/\ rdf = [key |-> NoKey, pc |-> "idle"]
+/\ active = {}
+/\ rec = ( k1 :>
+      [ present |-> FALSE,
+        owner |-> 0,
+        fence |-> 0,
+        version |-> 0,
+        released |-> FALSE,
+        writer |-> 0 ] @@
+  k2 :>
+      [ present |-> FALSE,
+        owner |-> 0,
+        fence |-> 0,
+        version |-> 0,
+        released |-> FALSE,
+        writer |-> 0 ] )
+/\ hist = [ acqRet |->
+      ( s1 :>
+            [ kind |-> "none",
+              named |-> FALSE,
+              valid |-> FALSE,
+              inTime |-> TRUE,
+              afterDl |-> FALSE ] @@
+        s2 :>
+            [ kind |-> "none",
+              named |-> FALSE,
+              valid |-> FALSE,
+              inTime |-> TRUE,
+              afterDl |-> FALSE ] ),
+  relRet |->
+      ( s1 :> [kind |-> "none", writeSent |-> FALSE] @@
+        s2 :> [kind |-> "none", writeSent |-> FALSE] ),
+  wlRet |-> (s1 :> "none" @@ s2 :> "none"),
+  fwRet |->
+      ( s1 :> [named |-> FALSE, done |-> FALSE, applied |-> FALSE] @@
+        s2 :> [named |-> FALSE, done |-> FALSE, applied |-> FALSE] ),
+  rdRet |-> [kind |-> "none", cause |-> "none"],
+  obsBeforeAnswer |-> FALSE,
+  tokenNoRetry |-> FALSE,
+  delayOverPeriod |-> FALSE ]
+/\ lease = ( s1 :>
+      [ key |-> NoKey,
+        reply |-> "none",
+        fence |-> 0,
+        shared |->
+            [ fence |-> 0,
+              version |-> 0,
+              kind |-> "Idle",
+              deadline |-> 0,
+              prev |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              obs |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              pending |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              cur |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              leaseStart |-> 0,
+              release |-> FALSE ],
+        exists |-> FALSE,
+        owned |-> FALSE,
+        status |-> "Held",
+        terminal |-> "none",
+        relQueued |-> FALSE ] @@
+  s2 :>
+      [ key |-> NoKey,
+        reply |-> "none",
+        fence |-> 0,
+        shared |->
+            [ fence |-> 0,
+              version |-> 0,
+              kind |-> "Idle",
+              deadline |-> 0,
+              prev |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              obs |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              pending |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              cur |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              leaseStart |-> 0,
+              release |-> FALSE ],
+        exists |-> FALSE,
+        owned |-> FALSE,
+        status |-> "Held",
+        terminal |-> "none",
+        relQueued |-> FALSE ] )
+/\ acq = ( s1 :>
+      [ key |-> NoKey,
+        gap |-> FALSE,
+        deadline |-> 0,
+        core |->
+            [ fence |-> 0,
+              version |-> 0,
+              kind |-> "Idle",
+              deadline |-> 0,
+              prev |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              obs |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              pending |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              cur |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              leaseStart |-> 0,
+              release |-> FALSE ],
+        pc |-> "Idle",
+        until |-> 0 ] @@
+  s2 :>
+      [ key |-> NoKey,
+        gap |-> FALSE,
+        deadline |-> 0,
+        core |->
+            [ fence |-> 0,
+              version |-> 0,
+              kind |-> "Idle",
+              deadline |-> 0,
+              prev |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              obs |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              pending |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              cur |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              leaseStart |-> 0,
+              release |-> FALSE ],
+        pc |-> "Idle",
+        until |-> 0 ] )
+/\ budget = [tokens |-> 20, streak |-> 0]
+/\ rival = ( k1 :>
+      [ obs |-> [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+        ls |-> 0,
+        holds |-> FALSE,
+        ver |-> 0 ] @@
+  k2 :>
+      [ obs |-> [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+        ls |-> 0,
+        holds |-> FALSE,
+        ver |-> 0 ] )
+/\ relf = (s1 :> "none" @@ s2 :> "none")
+
+State 2: <MCCallAcquire(s1,k1,0) line 67, col 29 to line 67, col 66 of module MC>
+/\ orphans = {}
+/\ reqs = ( <<s1, "task">> :>
+      [ key |-> NoKey,
+        kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] @@
+  <<s1, "acq">> :>
+      [ key |-> k1,
+        kind |-> "read",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] @@
+  <<s2, "task">> :>
+      [ key |-> NoKey,
+        kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] @@
+  <<s2, "acq">> :>
+      [ key |-> NoKey,
+        kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] @@
+  <<Monitor, "rd">> :>
+      [ key |-> NoKey,
+        kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] )
+/\ fc = [ unknown |-> 0,
+  transient |-> 0,
+  fatal |-> 0,
+  timeout |-> 0,
+  dropAcq |-> 0,
+  dropLease |-> 0,
+  shutdown |-> 0,
+  rRead |-> 0,
+  rTake |-> 0,
+  rRenew |-> 0,
+  rRel |-> 0,
+  reads |-> 0,
+  fenced |-> 0,
+  waitLost |-> 0,
+  rel |-> 0 ]
+/\ now = 0
+/\ task = ( s1 :>
+      [ midPoll |-> FALSE,
+        st |-> "None",
+        abortReq |-> FALSE,
+        reply |-> FALSE,
+        until |-> 0,
+        nextBeat |-> 0,
+        closed |-> FALSE,
+        sentAfterDrop |-> FALSE,
+        relWriteSent |-> FALSE,
+        relAccepted |-> FALSE,
+        renewAfterRel |-> FALSE ] @@
+  s2 :>
+      [ midPoll |-> FALSE,
+        st |-> "None",
+        abortReq |-> FALSE,
+        reply |-> FALSE,
+        until |-> 0,
+        nextBeat |-> 0,
+        closed |-> FALSE,
+        sentAfterDrop |-> FALSE,
+        relWriteSent |-> FALSE,
+        relAccepted |-> FALSE,
+        renewAfterRel |-> FALSE ] )
+/\ rdf = [key |-> NoKey, pc |-> "idle"]
+/\ active = {k1}
+/\ rec = ( k1 :>
+      [ present |-> FALSE,
+        owner |-> 0,
+        fence |-> 0,
+        version |-> 0,
+        released |-> FALSE,
+        writer |-> 0 ] @@
+  k2 :>
+      [ present |-> FALSE,
+        owner |-> 0,
+        fence |-> 0,
+        version |-> 0,
+        released |-> FALSE,
+        writer |-> 0 ] )
+/\ hist = [ acqRet |->
+      ( s1 :>
+            [ kind |-> "none",
+              named |-> FALSE,
+              valid |-> FALSE,
+              inTime |-> TRUE,
+              afterDl |-> FALSE ] @@
+        s2 :>
+            [ kind |-> "none",
+              named |-> FALSE,
+              valid |-> FALSE,
+              inTime |-> TRUE,
+              afterDl |-> FALSE ] ),
+  relRet |->
+      ( s1 :> [kind |-> "none", writeSent |-> FALSE] @@
+        s2 :> [kind |-> "none", writeSent |-> FALSE] ),
+  wlRet |-> (s1 :> "none" @@ s2 :> "none"),
+  fwRet |->
+      ( s1 :> [named |-> FALSE, done |-> FALSE, applied |-> FALSE] @@
+        s2 :> [named |-> FALSE, done |-> FALSE, applied |-> FALSE] ),
+  rdRet |-> [kind |-> "none", cause |-> "none"],
+  obsBeforeAnswer |-> FALSE,
+  tokenNoRetry |-> FALSE,
+  delayOverPeriod |-> FALSE ]
+/\ lease = ( s1 :>
+      [ key |-> NoKey,
+        reply |-> "none",
+        fence |-> 0,
+        shared |->
+            [ fence |-> 0,
+              version |-> 0,
+              kind |-> "Idle",
+              deadline |-> 0,
+              prev |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              obs |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              pending |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              cur |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              leaseStart |-> 0,
+              release |-> FALSE ],
+        exists |-> FALSE,
+        owned |-> FALSE,
+        status |-> "Held",
+        terminal |-> "none",
+        relQueued |-> FALSE ] @@
+  s2 :>
+      [ key |-> NoKey,
+        reply |-> "none",
+        fence |-> 0,
+        shared |->
+            [ fence |-> 0,
+              version |-> 0,
+              kind |-> "Idle",
+              deadline |-> 0,
+              prev |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              obs |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              pending |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              cur |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              leaseStart |-> 0,
+              release |-> FALSE ],
+        exists |-> FALSE,
+        owned |-> FALSE,
+        status |-> "Held",
+        terminal |-> "none",
+        relQueued |-> FALSE ] )
+/\ acq = ( s1 :>
+      [ key |-> k1,
+        gap |-> FALSE,
+        deadline |-> 0,
+        core |->
+            [ fence |-> 0,
+              version |-> 0,
+              kind |-> "Reading",
+              deadline |-> 0,
+              prev |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              obs |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              pending |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              cur |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              leaseStart |-> 0,
+              release |-> FALSE ],
+        pc |-> "ReadOut",
+        until |-> 0 ] @@
+  s2 :>
+      [ key |-> NoKey,
+        gap |-> FALSE,
+        deadline |-> 0,
+        core |->
+            [ fence |-> 0,
+              version |-> 0,
+              kind |-> "Idle",
+              deadline |-> 0,
+              prev |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              obs |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              pending |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              cur |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              leaseStart |-> 0,
+              release |-> FALSE ],
+        pc |-> "Idle",
+        until |-> 0 ] )
+/\ budget = [tokens |-> 20, streak |-> 0]
+/\ rival = ( k1 :>
+      [ obs |-> [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+        ls |-> 0,
+        holds |-> FALSE,
+        ver |-> 0 ] @@
+  k2 :>
+      [ obs |-> [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+        ls |-> 0,
+        holds |-> FALSE,
+        ver |-> 0 ] )
+/\ relf = (s1 :> "none" @@ s2 :> "none")
+
+State 3: <MCCallAcquire(s2,k1,0) line 67, col 29 to line 67, col 66 of module MC>
+/\ orphans = {}
+/\ reqs = ( <<s1, "task">> :>
+      [ key |-> NoKey,
+        kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] @@
+  <<s1, "acq">> :>
+      [ key |-> k1,
+        kind |-> "read",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] @@
+  <<s2, "task">> :>
+      [ key |-> NoKey,
+        kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] @@
+  <<s2, "acq">> :>
+      [ key |-> NoKey,
+        kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] @@
+  <<Monitor, "rd">> :>
+      [ key |-> NoKey,
+        kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] )
+/\ fc = [ unknown |-> 0,
+  transient |-> 0,
+  fatal |-> 0,
+  timeout |-> 0,
+  dropAcq |-> 0,
+  dropLease |-> 0,
+  shutdown |-> 0,
+  rRead |-> 0,
+  rTake |-> 0,
+  rRenew |-> 0,
+  rRel |-> 0,
+  reads |-> 0,
+  fenced |-> 0,
+  waitLost |-> 0,
+  rel |-> 0 ]
+/\ now = 0
+/\ task = ( s1 :>
+      [ midPoll |-> FALSE,
+        st |-> "None",
+        abortReq |-> FALSE,
+        reply |-> FALSE,
+        until |-> 0,
+        nextBeat |-> 0,
+        closed |-> FALSE,
+        sentAfterDrop |-> FALSE,
+        relWriteSent |-> FALSE,
+        relAccepted |-> FALSE,
+        renewAfterRel |-> FALSE ] @@
+  s2 :>
+      [ midPoll |-> FALSE,
+        st |-> "None",
+        abortReq |-> FALSE,
+        reply |-> FALSE,
+        until |-> 0,
+        nextBeat |-> 0,
+        closed |-> FALSE,
+        sentAfterDrop |-> FALSE,
+        relWriteSent |-> FALSE,
+        relAccepted |-> FALSE,
+        renewAfterRel |-> FALSE ] )
+/\ rdf = [key |-> NoKey, pc |-> "idle"]
+/\ active = {k1}
+/\ rec = ( k1 :>
+      [ present |-> FALSE,
+        owner |-> 0,
+        fence |-> 0,
+        version |-> 0,
+        released |-> FALSE,
+        writer |-> 0 ] @@
+  k2 :>
+      [ present |-> FALSE,
+        owner |-> 0,
+        fence |-> 0,
+        version |-> 0,
+        released |-> FALSE,
+        writer |-> 0 ] )
+/\ hist = [ acqRet |->
+      ( s1 :>
+            [ kind |-> "none",
+              named |-> FALSE,
+              valid |-> FALSE,
+              inTime |-> TRUE,
+              afterDl |-> FALSE ] @@
+        s2 :>
+            [ kind |-> "err-keyinuse",
+              named |-> FALSE,
+              valid |-> FALSE,
+              inTime |-> TRUE,
+              afterDl |-> FALSE ] ),
+  relRet |->
+      ( s1 :> [kind |-> "none", writeSent |-> FALSE] @@
+        s2 :> [kind |-> "none", writeSent |-> FALSE] ),
+  wlRet |-> (s1 :> "none" @@ s2 :> "none"),
+  fwRet |->
+      ( s1 :> [named |-> FALSE, done |-> FALSE, applied |-> FALSE] @@
+        s2 :> [named |-> FALSE, done |-> FALSE, applied |-> FALSE] ),
+  rdRet |-> [kind |-> "none", cause |-> "none"],
+  obsBeforeAnswer |-> FALSE,
+  tokenNoRetry |-> FALSE,
+  delayOverPeriod |-> FALSE ]
+/\ lease = ( s1 :>
+      [ key |-> NoKey,
+        reply |-> "none",
+        fence |-> 0,
+        shared |->
+            [ fence |-> 0,
+              version |-> 0,
+              kind |-> "Idle",
+              deadline |-> 0,
+              prev |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              obs |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              pending |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              cur |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              leaseStart |-> 0,
+              release |-> FALSE ],
+        exists |-> FALSE,
+        owned |-> FALSE,
+        status |-> "Held",
+        terminal |-> "none",
+        relQueued |-> FALSE ] @@
+  s2 :>
+      [ key |-> NoKey,
+        reply |-> "none",
+        fence |-> 0,
+        shared |->
+            [ fence |-> 0,
+              version |-> 0,
+              kind |-> "Idle",
+              deadline |-> 0,
+              prev |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              obs |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              pending |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              cur |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              leaseStart |-> 0,
+              release |-> FALSE ],
+        exists |-> FALSE,
+        owned |-> FALSE,
+        status |-> "Held",
+        terminal |-> "none",
+        relQueued |-> FALSE ] )
+/\ acq = ( s1 :>
+      [ key |-> k1,
+        gap |-> FALSE,
+        deadline |-> 0,
+        core |->
+            [ fence |-> 0,
+              version |-> 0,
+              kind |-> "Reading",
+              deadline |-> 0,
+              prev |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              obs |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              pending |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              cur |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              leaseStart |-> 0,
+              release |-> FALSE ],
+        pc |-> "ReadOut",
+        until |-> 0 ] @@
+  s2 :>
+      [ key |-> NoKey,
+        gap |-> FALSE,
+        deadline |-> 0,
+        core |->
+            [ fence |-> 0,
+              version |-> 0,
+              kind |-> "Idle",
+              deadline |-> 0,
+              prev |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              obs |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              pending |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              cur |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              leaseStart |-> 0,
+              release |-> FALSE ],
+        pc |-> "Done",
+        until |-> 0 ] )
+/\ budget = [tokens |-> 20, streak |-> 0]
+/\ rival = ( k1 :>
+      [ obs |-> [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+        ls |-> 0,
+        holds |-> FALSE,
+        ver |-> 0 ] @@
+  k2 :>
+      [ obs |-> [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+        ls |-> 0,
+        holds |-> FALSE,
+        ver |-> 0 ] )
+/\ relf = (s1 :> "none" @@ s2 :> "none")
+
+State 4: <MCStoreAnswer(<<s1, "acq">>,"transient") line 143, col 5 to line 146, col 64 of module MC>
+/\ orphans = {}
+/\ reqs = ( <<s1, "task">> :>
+      [ key |-> NoKey,
+        kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] @@
+  <<s1, "acq">> :>
+      [ key |-> k1,
+        kind |-> "read",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "dead",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "transient",
+        ansAt |-> 0 ] @@
+  <<s2, "task">> :>
+      [ key |-> NoKey,
+        kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] @@
+  <<s2, "acq">> :>
+      [ key |-> NoKey,
+        kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] @@
+  <<Monitor, "rd">> :>
+      [ key |-> NoKey,
+        kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] )
+/\ fc = [ unknown |-> 0,
+  transient |-> 1,
+  fatal |-> 0,
+  timeout |-> 0,
+  dropAcq |-> 0,
+  dropLease |-> 0,
+  shutdown |-> 0,
+  rRead |-> 0,
+  rTake |-> 0,
+  rRenew |-> 0,
+  rRel |-> 0,
+  reads |-> 0,
+  fenced |-> 0,
+  waitLost |-> 0,
+  rel |-> 0 ]
+/\ now = 0
+/\ task = ( s1 :>
+      [ midPoll |-> FALSE,
+        st |-> "None",
+        abortReq |-> FALSE,
+        reply |-> FALSE,
+        until |-> 0,
+        nextBeat |-> 0,
+        closed |-> FALSE,
+        sentAfterDrop |-> FALSE,
+        relWriteSent |-> FALSE,
+        relAccepted |-> FALSE,
+        renewAfterRel |-> FALSE ] @@
+  s2 :>
+      [ midPoll |-> FALSE,
+        st |-> "None",
+        abortReq |-> FALSE,
+        reply |-> FALSE,
+        until |-> 0,
+        nextBeat |-> 0,
+        closed |-> FALSE,
+        sentAfterDrop |-> FALSE,
+        relWriteSent |-> FALSE,
+        relAccepted |-> FALSE,
+        renewAfterRel |-> FALSE ] )
+/\ rdf = [key |-> NoKey, pc |-> "idle"]
+/\ active = {k1}
+/\ rec = ( k1 :>
+      [ present |-> FALSE,
+        owner |-> 0,
+        fence |-> 0,
+        version |-> 0,
+        released |-> FALSE,
+        writer |-> 0 ] @@
+  k2 :>
+      [ present |-> FALSE,
+        owner |-> 0,
+        fence |-> 0,
+        version |-> 0,
+        released |-> FALSE,
+        writer |-> 0 ] )
+/\ hist = [ acqRet |->
+      ( s1 :>
+            [ kind |-> "none",
+              named |-> FALSE,
+              valid |-> FALSE,
+              inTime |-> TRUE,
+              afterDl |-> FALSE ] @@
+        s2 :>
+            [ kind |-> "err-keyinuse",
+              named |-> FALSE,
+              valid |-> FALSE,
+              inTime |-> TRUE,
+              afterDl |-> FALSE ] ),
+  relRet |->
+      ( s1 :> [kind |-> "none", writeSent |-> FALSE] @@
+        s2 :> [kind |-> "none", writeSent |-> FALSE] ),
+  wlRet |-> (s1 :> "none" @@ s2 :> "none"),
+  fwRet |->
+      ( s1 :> [named |-> FALSE, done |-> FALSE, applied |-> FALSE] @@
+        s2 :> [named |-> FALSE, done |-> FALSE, applied |-> FALSE] ),
+  rdRet |-> [kind |-> "none", cause |-> "none"],
+  obsBeforeAnswer |-> FALSE,
+  tokenNoRetry |-> FALSE,
+  delayOverPeriod |-> FALSE ]
+/\ lease = ( s1 :>
+      [ key |-> NoKey,
+        reply |-> "none",
+        fence |-> 0,
+        shared |->
+            [ fence |-> 0,
+              version |-> 0,
+              kind |-> "Idle",
+              deadline |-> 0,
+              prev |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              obs |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              pending |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              cur |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              leaseStart |-> 0,
+              release |-> FALSE ],
+        exists |-> FALSE,
+        owned |-> FALSE,
+        status |-> "Held",
+        terminal |-> "none",
+        relQueued |-> FALSE ] @@
+  s2 :>
+      [ key |-> NoKey,
+        reply |-> "none",
+        fence |-> 0,
+        shared |->
+            [ fence |-> 0,
+              version |-> 0,
+              kind |-> "Idle",
+              deadline |-> 0,
+              prev |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              obs |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              pending |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              cur |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              leaseStart |-> 0,
+              release |-> FALSE ],
+        exists |-> FALSE,
+        owned |-> FALSE,
+        status |-> "Held",
+        terminal |-> "none",
+        relQueued |-> FALSE ] )
+/\ acq = ( s1 :>
+      [ key |-> k1,
+        gap |-> FALSE,
+        deadline |-> 0,
+        core |->
+            [ fence |-> 0,
+              version |-> 0,
+              kind |-> "Reading",
+              deadline |-> 0,
+              prev |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              obs |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              pending |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              cur |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              leaseStart |-> 0,
+              release |-> FALSE ],
+        pc |-> "ReadOut",
+        until |-> 0 ] @@
+  s2 :>
+      [ key |-> NoKey,
+        gap |-> FALSE,
+        deadline |-> 0,
+        core |->
+            [ fence |-> 0,
+              version |-> 0,
+              kind |-> "Idle",
+              deadline |-> 0,
+              prev |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              obs |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              pending |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              cur |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              leaseStart |-> 0,
+              release |-> FALSE ],
+        pc |-> "Done",
+        until |-> 0 ] )
+/\ budget = [tokens |-> 20, streak |-> 0]
+/\ rival = ( k1 :>
+      [ obs |-> [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+        ls |-> 0,
+        holds |-> FALSE,
+        ver |-> 0 ] @@
+  k2 :>
+      [ obs |-> [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+        ls |-> 0,
+        holds |-> FALSE,
+        ver |-> 0 ] )
+/\ relf = (s1 :> "none" @@ s2 :> "none")
+
+State 5: <MCAcquireReadFailed(s1,"answer") line 77, col 5 to line 79, col 52 of module MC>
+/\ orphans = {}
+/\ reqs = ( <<s1, "task">> :>
+      [ key |-> NoKey,
+        kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] @@
+  <<s1, "acq">> :>
+      [ key |-> NoKey,
+        kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] @@
+  <<s2, "task">> :>
+      [ key |-> NoKey,
+        kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] @@
+  <<s2, "acq">> :>
+      [ key |-> NoKey,
+        kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] @@
+  <<Monitor, "rd">> :>
+      [ key |-> NoKey,
+        kind |-> "none",
+        expect |-> 0,
+        new |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        coreAt |-> 0,
+        sentAt |-> 0,
+        lin |-> "no",
+        linOk |-> FALSE,
+        linRec |->
+            [ present |-> FALSE,
+              owner |-> 0,
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> 0 ],
+        ans |-> "none",
+        ansAt |-> 0 ] )
+/\ fc = [ unknown |-> 0,
+  transient |-> 1,
+  fatal |-> 0,
+  timeout |-> 0,
+  dropAcq |-> 0,
+  dropLease |-> 0,
+  shutdown |-> 0,
+  rRead |-> 0,
+  rTake |-> 0,
+  rRenew |-> 0,
+  rRel |-> 0,
+  reads |-> 0,
+  fenced |-> 0,
+  waitLost |-> 0,
+  rel |-> 0 ]
+/\ now = 0
+/\ task = ( s1 :>
+      [ midPoll |-> FALSE,
+        st |-> "None",
+        abortReq |-> FALSE,
+        reply |-> FALSE,
+        until |-> 0,
+        nextBeat |-> 0,
+        closed |-> FALSE,
+        sentAfterDrop |-> FALSE,
+        relWriteSent |-> FALSE,
+        relAccepted |-> FALSE,
+        renewAfterRel |-> FALSE ] @@
+  s2 :>
+      [ midPoll |-> FALSE,
+        st |-> "None",
+        abortReq |-> FALSE,
+        reply |-> FALSE,
+        until |-> 0,
+        nextBeat |-> 0,
+        closed |-> FALSE,
+        sentAfterDrop |-> FALSE,
+        relWriteSent |-> FALSE,
+        relAccepted |-> FALSE,
+        renewAfterRel |-> FALSE ] )
+/\ rdf = [key |-> NoKey, pc |-> "idle"]
+/\ active = {k1}
+/\ rec = ( k1 :>
+      [ present |-> FALSE,
+        owner |-> 0,
+        fence |-> 0,
+        version |-> 0,
+        released |-> FALSE,
+        writer |-> 0 ] @@
+  k2 :>
+      [ present |-> FALSE,
+        owner |-> 0,
+        fence |-> 0,
+        version |-> 0,
+        released |-> FALSE,
+        writer |-> 0 ] )
+/\ hist = [ acqRet |->
+      ( s1 :>
+            [ kind |-> "none",
+              named |-> FALSE,
+              valid |-> FALSE,
+              inTime |-> TRUE,
+              afterDl |-> FALSE ] @@
+        s2 :>
+            [ kind |-> "err-keyinuse",
+              named |-> FALSE,
+              valid |-> FALSE,
+              inTime |-> TRUE,
+              afterDl |-> FALSE ] ),
+  relRet |->
+      ( s1 :> [kind |-> "none", writeSent |-> FALSE] @@
+        s2 :> [kind |-> "none", writeSent |-> FALSE] ),
+  wlRet |-> (s1 :> "none" @@ s2 :> "none"),
+  fwRet |->
+      ( s1 :> [named |-> FALSE, done |-> FALSE, applied |-> FALSE] @@
+        s2 :> [named |-> FALSE, done |-> FALSE, applied |-> FALSE] ),
+  rdRet |-> [kind |-> "none", cause |-> "none"],
+  obsBeforeAnswer |-> FALSE,
+  tokenNoRetry |-> TRUE,
+  delayOverPeriod |-> TRUE ]
+/\ lease = ( s1 :>
+      [ key |-> NoKey,
+        reply |-> "none",
+        fence |-> 0,
+        shared |->
+            [ fence |-> 0,
+              version |-> 0,
+              kind |-> "Idle",
+              deadline |-> 0,
+              prev |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              obs |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              pending |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              cur |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              leaseStart |-> 0,
+              release |-> FALSE ],
+        exists |-> FALSE,
+        owned |-> FALSE,
+        status |-> "Held",
+        terminal |-> "none",
+        relQueued |-> FALSE ] @@
+  s2 :>
+      [ key |-> NoKey,
+        reply |-> "none",
+        fence |-> 0,
+        shared |->
+            [ fence |-> 0,
+              version |-> 0,
+              kind |-> "Idle",
+              deadline |-> 0,
+              prev |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              obs |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              pending |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              cur |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              leaseStart |-> 0,
+              release |-> FALSE ],
+        exists |-> FALSE,
+        owned |-> FALSE,
+        status |-> "Held",
+        terminal |-> "none",
+        relQueued |-> FALSE ] )
+/\ acq = ( s1 :>
+      [ key |-> k1,
+        gap |-> FALSE,
+        deadline |-> 0,
+        core |->
+            [ fence |-> 0,
+              version |-> 0,
+              kind |-> "Reading",
+              deadline |-> 0,
+              prev |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              obs |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              pending |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              cur |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              leaseStart |-> 0,
+              release |-> FALSE ],
+        pc |-> "Backoff",
+        until |-> 1 ] @@
+  s2 :>
+      [ key |-> NoKey,
+        gap |-> FALSE,
+        deadline |-> 0,
+        core |->
+            [ fence |-> 0,
+              version |-> 0,
+              kind |-> "Idle",
+              deadline |-> 0,
+              prev |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              obs |->
+                  [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+              pending |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              cur |-> [some |-> FALSE, nonce |-> 0, at |-> 0],
+              leaseStart |-> 0,
+              release |-> FALSE ],
+        pc |-> "Done",
+        until |-> 0 ] )
+/\ budget = [tokens |-> 10, streak |-> 1]
+/\ rival = ( k1 :>
+      [ obs |-> [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+        ls |-> 0,
+        holds |-> FALSE,
+        ver |-> 0 ] @@
+  k2 :>
+      [ obs |-> [version |-> 0, released |-> FALSE, some |-> FALSE, at |-> 0],
+        ls |-> 0,
+        holds |-> FALSE,
+        ver |-> 0 ] )
+/\ relf = (s1 :> "none" @@ s2 :> "none")
+
+73 states generated, 46 distinct states found, 28 states left on queue.
+The depth of the complete state graph search is 5.
+Checkpointing of run /home/ubuntu/lease-client-20261205/runs/lc-b-blind-driver/scratch/tlc-states-HLRahF/26-12-05-09-58-56.383
+Checkpointing completed at (2026-12-05 09:58:57)
+Finished in 01s at (2026-12-05 09:58:57)
+Trace exploration spec path: ./MC_TTrace_1796464736.tla

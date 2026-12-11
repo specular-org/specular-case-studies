@@ -1,0 +1,2655 @@
+TLC2 Version 2026.11.26.020825 (rev: 1138302)
+Running breadth-first search Model-Checking with fp 45 and seed -1551256226796750666 with 4 workers on 96 cores with 4907MB heap and 6144MB offheap memory [pid: 2841481] (Linux 6.8.0-1044-azure amd64, Ubuntu 21.0.13.1 64bit, OffHeapDiskFPSet, DiskStateQueue).
+Parsing file /home/ubuntu/lease-client-20261205/specular-6137913d/runs/lc-c-blind-dsql/lease-client/.specular-output/spec/MC.tla
+Parsing file /home/ubuntu/lease-client-20261205/specular-6137913d/runs/lc-c-blind-dsql/lease-client/.specular-output/spec/base.tla
+Parsing file /tmp/tlc-2190474212152656846/_TLCTrace.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-2190474212152656846/Integers.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-2190474212152656846/Sequences.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-2190474212152656846/FiniteSets.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-2190474212152656846/TLC.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-2190474212152656846/Naturals.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-2190474212152656846/TLCExt.tla (jar:file:/home/ubuntu/lease-client-20261205/specular-6137913d/lib/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module base
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module MC
+Linting of module base
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module MC
+Starting... (2026-12-05 08:51:33)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-05 08:51:33.
+Error: Invariant HeartbeatSentInTime is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ slotLive = TRUE
+/\ rec = [ k1 |->
+      [ owner |-> "M",
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> <<"k1", 0>> ] ]
+/\ mtxQueue = <<>>
+/\ calls = [a1 |-> 0]
+/\ fc = [ silence |-> 0,
+  drop |-> 0,
+  srvErr |-> 0,
+  afterCommit |-> 0,
+  applyDrop |-> 0,
+  connFail |-> 0,
+  stall |-> 0,
+  panic |-> 0,
+  takeover |-> 0,
+  tfenced |-> 0,
+  park |-> 0,
+  appDrop |-> 0,
+  leaseDrop |-> 0 ]
+/\ maxFence = [k1 |-> 0]
+/\ pacingBad = FALSE
+/\ hs = [ k1 |->
+      [ hb |-> 0,
+        st |-> "Holding",
+        ok |-> FALSE,
+        fence |-> 1,
+        version |-> 1,
+        la |-> 0,
+        cur |-> [n |-> 0, age |-> 0],
+        pend |-> [n |-> 0, age |-> 0],
+        beat |-> 3,
+        mode |-> "timer",
+        wake |-> 0 ] ]
+/\ liveTasks = 0
+/\ mtxOwner = "none"
+/\ leak = FALSE
+/\ p3bad = FALSE
+/\ slotConn = 1
+/\ slot = "Ready"
+/\ dstreak = 0
+/\ ctask = [st |-> "none", conn |-> 0, left |-> 0, age |-> 0]
+/\ committed = {}
+/\ rc = [fails |-> 0, hold |-> 0, last |-> "none", failAge |-> 0, fullD |-> 0]
+/\ rq = [ k1 |->
+      [ kind |-> "none",
+        pc |-> "idle",
+        polled |-> TRUE,
+        call |-> 0,
+        key |-> "k1",
+        tx |-> "none",
+        conn |-> 0,
+        ttl |-> -1,
+        step |-> "none",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> -1,
+        nonce |-> <<"none", 0>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ],
+  a1 |->
+      [ kind |-> "none",
+        pc |-> "idle",
+        polled |-> TRUE,
+        call |-> 0,
+        key |-> "k1",
+        tx |-> "none",
+        conn |-> 0,
+        ttl |-> -1,
+        step |-> "none",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> -1,
+        nonce |-> <<"none", 0>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ] ]
+/\ pace = [k |-> 0, age |-> 0]
+/\ appliedW = {}
+/\ rowSeq = [k1 |-> 0]
+/\ conn = << [ st |-> "open",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ] >>
+
+State 2: <MCAppCall("a1") line 89, col 5 to line 90, col 19 of module MC>
+/\ slotLive = TRUE
+/\ rec = [ k1 |->
+      [ owner |-> "M",
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> <<"k1", 0>> ] ]
+/\ mtxQueue = <<>>
+/\ calls = [a1 |-> 1]
+/\ fc = [ silence |-> 0,
+  drop |-> 0,
+  srvErr |-> 0,
+  afterCommit |-> 0,
+  applyDrop |-> 0,
+  connFail |-> 0,
+  stall |-> 0,
+  panic |-> 0,
+  takeover |-> 0,
+  tfenced |-> 0,
+  park |-> 0,
+  appDrop |-> 0,
+  leaseDrop |-> 0 ]
+/\ maxFence = [k1 |-> 0]
+/\ pacingBad = FALSE
+/\ hs = [ k1 |->
+      [ hb |-> 0,
+        st |-> "Holding",
+        ok |-> FALSE,
+        fence |-> 1,
+        version |-> 1,
+        la |-> 0,
+        cur |-> [n |-> 0, age |-> 0],
+        pend |-> [n |-> 0, age |-> 0],
+        beat |-> 3,
+        mode |-> "timer",
+        wake |-> 0 ] ]
+/\ liveTasks = 0
+/\ mtxOwner = "none"
+/\ leak = FALSE
+/\ p3bad = FALSE
+/\ slotConn = 1
+/\ slot = "Ready"
+/\ dstreak = 0
+/\ ctask = [st |-> "none", conn |-> 0, left |-> 0, age |-> 0]
+/\ committed = {}
+/\ rc = [fails |-> 0, hold |-> 0, last |-> "none", failAge |-> 0, fullD |-> 0]
+/\ rq = [ k1 |->
+      [ kind |-> "none",
+        pc |-> "idle",
+        polled |-> TRUE,
+        call |-> 0,
+        key |-> "k1",
+        tx |-> "none",
+        conn |-> 0,
+        ttl |-> -1,
+        step |-> "none",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> -1,
+        nonce |-> <<"none", 0>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ],
+  a1 |->
+      [ kind |-> "fenced",
+        pc |-> "start",
+        polled |-> TRUE,
+        call |-> 1,
+        key |-> "k1",
+        tx |-> "none",
+        conn |-> 0,
+        ttl |-> -1,
+        step |-> "none",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> -1,
+        nonce |-> <<"none", 0>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ] ]
+/\ pace = [k |-> 0, age |-> 0]
+/\ appliedW = {}
+/\ rowSeq = [k1 |-> 0]
+/\ conn = << [ st |-> "open",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ] >>
+
+State 3: <MCNext line 125, col 26 to line 125, col 53 of module MC>
+/\ slotLive = TRUE
+/\ rec = [ k1 |->
+      [ owner |-> "M",
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> <<"k1", 0>> ] ]
+/\ mtxQueue = <<>>
+/\ calls = [a1 |-> 1]
+/\ fc = [ silence |-> 0,
+  drop |-> 0,
+  srvErr |-> 0,
+  afterCommit |-> 0,
+  applyDrop |-> 0,
+  connFail |-> 0,
+  stall |-> 0,
+  panic |-> 0,
+  takeover |-> 0,
+  tfenced |-> 0,
+  park |-> 0,
+  appDrop |-> 0,
+  leaseDrop |-> 0 ]
+/\ maxFence = [k1 |-> 0]
+/\ pacingBad = FALSE
+/\ hs = [ k1 |->
+      [ hb |-> 0,
+        st |-> "Holding",
+        ok |-> FALSE,
+        fence |-> 1,
+        version |-> 1,
+        la |-> 0,
+        cur |-> [n |-> 0, age |-> 0],
+        pend |-> [n |-> 0, age |-> 0],
+        beat |-> 3,
+        mode |-> "timer",
+        wake |-> 0 ] ]
+/\ liveTasks = 0
+/\ mtxOwner = "a1"
+/\ leak = FALSE
+/\ p3bad = FALSE
+/\ slotConn = 1
+/\ slot = "Ready"
+/\ dstreak = 0
+/\ ctask = [st |-> "none", conn |-> 0, left |-> 0, age |-> 0]
+/\ committed = {}
+/\ rc = [fails |-> 0, hold |-> 0, last |-> "none", failAge |-> 0, fullD |-> 0]
+/\ rq = [ k1 |->
+      [ kind |-> "none",
+        pc |-> "idle",
+        polled |-> TRUE,
+        call |-> 0,
+        key |-> "k1",
+        tx |-> "none",
+        conn |-> 0,
+        ttl |-> -1,
+        step |-> "none",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> -1,
+        nonce |-> <<"none", 0>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ],
+  a1 |->
+      [ kind |-> "fenced",
+        pc |-> "fwait",
+        polled |-> TRUE,
+        call |-> 1,
+        key |-> "k1",
+        tx |-> "begun",
+        conn |-> 1,
+        ttl |-> -1,
+        step |-> "begin",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> -1,
+        nonce |-> <<"none", 0>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ] ]
+/\ pace = [k |-> 0, age |-> 0]
+/\ appliedW = {}
+/\ rowSeq = [k1 |-> 0]
+/\ conn = << [ st |-> "open",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |->
+         << [ fence |-> 1,
+              call |-> 1,
+              key |-> "k1",
+              step |-> "begin",
+              si |-> 0,
+              expect |-> -1,
+              nonce |-> <<"none", 0>>,
+              fire |-> FALSE,
+              from |-> "a1",
+              due |-> 1 ] >>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ] >>
+
+State 4: <MCConnSilence(1) line 59, col 5 to line 60, col 42 of module MC>
+/\ slotLive = TRUE
+/\ rec = [ k1 |->
+      [ owner |-> "M",
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> <<"k1", 0>> ] ]
+/\ mtxQueue = <<>>
+/\ calls = [a1 |-> 1]
+/\ fc = [ silence |-> 1,
+  drop |-> 0,
+  srvErr |-> 0,
+  afterCommit |-> 0,
+  applyDrop |-> 0,
+  connFail |-> 0,
+  stall |-> 0,
+  panic |-> 0,
+  takeover |-> 0,
+  tfenced |-> 0,
+  park |-> 0,
+  appDrop |-> 0,
+  leaseDrop |-> 0 ]
+/\ maxFence = [k1 |-> 0]
+/\ pacingBad = FALSE
+/\ hs = [ k1 |->
+      [ hb |-> 0,
+        st |-> "Holding",
+        ok |-> FALSE,
+        fence |-> 1,
+        version |-> 1,
+        la |-> 0,
+        cur |-> [n |-> 0, age |-> 0],
+        pend |-> [n |-> 0, age |-> 0],
+        beat |-> 3,
+        mode |-> "timer",
+        wake |-> 0 ] ]
+/\ liveTasks = 0
+/\ mtxOwner = "a1"
+/\ leak = FALSE
+/\ p3bad = FALSE
+/\ slotConn = 1
+/\ slot = "Ready"
+/\ dstreak = 0
+/\ ctask = [st |-> "none", conn |-> 0, left |-> 0, age |-> 0]
+/\ committed = {}
+/\ rc = [fails |-> 0, hold |-> 0, last |-> "none", failAge |-> 0, fullD |-> 0]
+/\ rq = [ k1 |->
+      [ kind |-> "none",
+        pc |-> "idle",
+        polled |-> TRUE,
+        call |-> 0,
+        key |-> "k1",
+        tx |-> "none",
+        conn |-> 0,
+        ttl |-> -1,
+        step |-> "none",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> -1,
+        nonce |-> <<"none", 0>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ],
+  a1 |->
+      [ kind |-> "fenced",
+        pc |-> "fwait",
+        polled |-> TRUE,
+        call |-> 1,
+        key |-> "k1",
+        tx |-> "begun",
+        conn |-> 1,
+        ttl |-> -1,
+        step |-> "begin",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> -1,
+        nonce |-> <<"none", 0>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ] ]
+/\ pace = [k |-> 0, age |-> 0]
+/\ appliedW = {}
+/\ rowSeq = [k1 |-> 0]
+/\ conn = << [ st |-> "open",
+     net |-> "silent",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |->
+         << [ fence |-> 1,
+              call |-> 1,
+              key |-> "k1",
+              step |-> "begin",
+              si |-> 0,
+              expect |-> -1,
+              nonce |-> <<"none", 0>>,
+              fire |-> FALSE,
+              from |-> "a1",
+              due |-> 1 ] >>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ] >>
+
+State 5: <MCNext line 138, col 8 to line 138, col 27 of module MC>
+/\ slotLive = TRUE
+/\ rec = [ k1 |->
+      [ owner |-> "M",
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> <<"k1", 0>> ] ]
+/\ mtxQueue = <<>>
+/\ calls = [a1 |-> 1]
+/\ fc = [ silence |-> 1,
+  drop |-> 0,
+  srvErr |-> 0,
+  afterCommit |-> 0,
+  applyDrop |-> 0,
+  connFail |-> 0,
+  stall |-> 0,
+  panic |-> 0,
+  takeover |-> 0,
+  tfenced |-> 0,
+  park |-> 0,
+  appDrop |-> 0,
+  leaseDrop |-> 0 ]
+/\ maxFence = [k1 |-> 0]
+/\ pacingBad = FALSE
+/\ hs = [ k1 |->
+      [ hb |-> 0,
+        st |-> "Holding",
+        ok |-> FALSE,
+        fence |-> 1,
+        version |-> 1,
+        la |-> 1,
+        cur |-> [n |-> 0, age |-> 0],
+        pend |-> [n |-> 0, age |-> 0],
+        beat |-> 2,
+        mode |-> "timer",
+        wake |-> 0 ] ]
+/\ liveTasks = 0
+/\ mtxOwner = "a1"
+/\ leak = FALSE
+/\ p3bad = FALSE
+/\ slotConn = 1
+/\ slot = "Ready"
+/\ dstreak = 0
+/\ ctask = [st |-> "none", conn |-> 0, left |-> 0, age |-> 0]
+/\ committed = {}
+/\ rc = [fails |-> 0, hold |-> 0, last |-> "none", failAge |-> 0, fullD |-> 0]
+/\ rq = [ k1 |->
+      [ kind |-> "none",
+        pc |-> "idle",
+        polled |-> TRUE,
+        call |-> 0,
+        key |-> "k1",
+        tx |-> "none",
+        conn |-> 0,
+        ttl |-> -1,
+        step |-> "none",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> -1,
+        nonce |-> <<"none", 0>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ],
+  a1 |->
+      [ kind |-> "fenced",
+        pc |-> "fwait",
+        polled |-> TRUE,
+        call |-> 1,
+        key |-> "k1",
+        tx |-> "begun",
+        conn |-> 1,
+        ttl |-> -1,
+        step |-> "begin",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> -1,
+        nonce |-> <<"none", 0>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ] ]
+/\ pace = [k |-> 0, age |-> 0]
+/\ appliedW = {}
+/\ rowSeq = [k1 |-> 0]
+/\ conn = << [ st |-> "open",
+     net |-> "silent",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |->
+         << [ fence |-> 1,
+              call |-> 1,
+              key |-> "k1",
+              step |-> "begin",
+              si |-> 0,
+              expect |-> -1,
+              nonce |-> <<"none", 0>>,
+              fire |-> FALSE,
+              from |-> "a1",
+              due |-> 0 ] >>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ] >>
+
+State 6: <MCNext line 138, col 8 to line 138, col 27 of module MC>
+/\ slotLive = TRUE
+/\ rec = [ k1 |->
+      [ owner |-> "M",
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> <<"k1", 0>> ] ]
+/\ mtxQueue = <<>>
+/\ calls = [a1 |-> 1]
+/\ fc = [ silence |-> 1,
+  drop |-> 0,
+  srvErr |-> 0,
+  afterCommit |-> 0,
+  applyDrop |-> 0,
+  connFail |-> 0,
+  stall |-> 0,
+  panic |-> 0,
+  takeover |-> 0,
+  tfenced |-> 0,
+  park |-> 0,
+  appDrop |-> 0,
+  leaseDrop |-> 0 ]
+/\ maxFence = [k1 |-> 0]
+/\ pacingBad = FALSE
+/\ hs = [ k1 |->
+      [ hb |-> 0,
+        st |-> "Holding",
+        ok |-> FALSE,
+        fence |-> 1,
+        version |-> 1,
+        la |-> 2,
+        cur |-> [n |-> 0, age |-> 0],
+        pend |-> [n |-> 0, age |-> 0],
+        beat |-> 1,
+        mode |-> "timer",
+        wake |-> 0 ] ]
+/\ liveTasks = 0
+/\ mtxOwner = "a1"
+/\ leak = FALSE
+/\ p3bad = FALSE
+/\ slotConn = 1
+/\ slot = "Ready"
+/\ dstreak = 0
+/\ ctask = [st |-> "none", conn |-> 0, left |-> 0, age |-> 0]
+/\ committed = {}
+/\ rc = [fails |-> 0, hold |-> 0, last |-> "none", failAge |-> 0, fullD |-> 0]
+/\ rq = [ k1 |->
+      [ kind |-> "none",
+        pc |-> "idle",
+        polled |-> TRUE,
+        call |-> 0,
+        key |-> "k1",
+        tx |-> "none",
+        conn |-> 0,
+        ttl |-> -1,
+        step |-> "none",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> -1,
+        nonce |-> <<"none", 0>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ],
+  a1 |->
+      [ kind |-> "fenced",
+        pc |-> "fwait",
+        polled |-> TRUE,
+        call |-> 1,
+        key |-> "k1",
+        tx |-> "begun",
+        conn |-> 1,
+        ttl |-> -1,
+        step |-> "begin",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> -1,
+        nonce |-> <<"none", 0>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ] ]
+/\ pace = [k |-> 0, age |-> 0]
+/\ appliedW = {}
+/\ rowSeq = [k1 |-> 0]
+/\ conn = << [ st |-> "open",
+     net |-> "silent",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |->
+         << [ fence |-> 1,
+              call |-> 1,
+              key |-> "k1",
+              step |-> "begin",
+              si |-> 0,
+              expect |-> -1,
+              nonce |-> <<"none", 0>>,
+              fire |-> FALSE,
+              from |-> "a1",
+              due |-> 0 ] >>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ] >>
+
+State 7: <MCNext line 138, col 8 to line 138, col 27 of module MC>
+/\ slotLive = TRUE
+/\ rec = [ k1 |->
+      [ owner |-> "M",
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> <<"k1", 0>> ] ]
+/\ mtxQueue = <<>>
+/\ calls = [a1 |-> 1]
+/\ fc = [ silence |-> 1,
+  drop |-> 0,
+  srvErr |-> 0,
+  afterCommit |-> 0,
+  applyDrop |-> 0,
+  connFail |-> 0,
+  stall |-> 0,
+  panic |-> 0,
+  takeover |-> 0,
+  tfenced |-> 0,
+  park |-> 0,
+  appDrop |-> 0,
+  leaseDrop |-> 0 ]
+/\ maxFence = [k1 |-> 0]
+/\ pacingBad = FALSE
+/\ hs = [ k1 |->
+      [ hb |-> 0,
+        st |-> "Holding",
+        ok |-> FALSE,
+        fence |-> 1,
+        version |-> 1,
+        la |-> 3,
+        cur |-> [n |-> 0, age |-> 0],
+        pend |-> [n |-> 0, age |-> 0],
+        beat |-> 0,
+        mode |-> "timer",
+        wake |-> 0 ] ]
+/\ liveTasks = 0
+/\ mtxOwner = "a1"
+/\ leak = FALSE
+/\ p3bad = FALSE
+/\ slotConn = 1
+/\ slot = "Ready"
+/\ dstreak = 0
+/\ ctask = [st |-> "none", conn |-> 0, left |-> 0, age |-> 0]
+/\ committed = {}
+/\ rc = [fails |-> 0, hold |-> 0, last |-> "none", failAge |-> 0, fullD |-> 0]
+/\ rq = [ k1 |->
+      [ kind |-> "none",
+        pc |-> "idle",
+        polled |-> TRUE,
+        call |-> 0,
+        key |-> "k1",
+        tx |-> "none",
+        conn |-> 0,
+        ttl |-> -1,
+        step |-> "none",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> -1,
+        nonce |-> <<"none", 0>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ],
+  a1 |->
+      [ kind |-> "fenced",
+        pc |-> "fwait",
+        polled |-> TRUE,
+        call |-> 1,
+        key |-> "k1",
+        tx |-> "begun",
+        conn |-> 1,
+        ttl |-> -1,
+        step |-> "begin",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> -1,
+        nonce |-> <<"none", 0>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ] ]
+/\ pace = [k |-> 0, age |-> 0]
+/\ appliedW = {}
+/\ rowSeq = [k1 |-> 0]
+/\ conn = << [ st |-> "open",
+     net |-> "silent",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |->
+         << [ fence |-> 1,
+              call |-> 1,
+              key |-> "k1",
+              step |-> "begin",
+              si |-> 0,
+              expect |-> -1,
+              nonce |-> <<"none", 0>>,
+              fire |-> FALSE,
+              from |-> "a1",
+              due |-> 0 ] >>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ] >>
+
+State 8: <MCNext line 126, col 24 to line 126, col 52 of module MC>
+/\ slotLive = TRUE
+/\ rec = [ k1 |->
+      [ owner |-> "M",
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> <<"k1", 0>> ] ]
+/\ mtxQueue = <<>>
+/\ calls = [a1 |-> 1]
+/\ fc = [ silence |-> 1,
+  drop |-> 0,
+  srvErr |-> 0,
+  afterCommit |-> 0,
+  applyDrop |-> 0,
+  connFail |-> 0,
+  stall |-> 0,
+  panic |-> 0,
+  takeover |-> 0,
+  tfenced |-> 0,
+  park |-> 0,
+  appDrop |-> 0,
+  leaseDrop |-> 0 ]
+/\ maxFence = [k1 |-> 0]
+/\ pacingBad = FALSE
+/\ hs = [ k1 |->
+      [ hb |-> 1,
+        st |-> "Renewing",
+        ok |-> FALSE,
+        fence |-> 1,
+        version |-> 1,
+        la |-> 3,
+        cur |-> [n |-> 1, age |-> 0],
+        pend |-> [n |-> 0, age |-> 0],
+        beat |-> 3,
+        mode |-> "req",
+        wake |-> 0 ] ]
+/\ liveTasks = 0
+/\ mtxOwner = "a1"
+/\ leak = FALSE
+/\ p3bad = FALSE
+/\ slotConn = 1
+/\ slot = "Ready"
+/\ dstreak = 0
+/\ ctask = [st |-> "none", conn |-> 0, left |-> 0, age |-> 0]
+/\ committed = {}
+/\ rc = [fails |-> 0, hold |-> 0, last |-> "none", failAge |-> 0, fullD |-> 0]
+/\ rq = [ k1 |->
+      [ kind |-> "hb",
+        pc |-> "start",
+        polled |-> TRUE,
+        call |-> 0,
+        key |-> "k1",
+        tx |-> "none",
+        conn |-> 0,
+        ttl |-> 5,
+        step |-> "none",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> 1,
+        nonce |-> <<"k1", 1>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ],
+  a1 |->
+      [ kind |-> "fenced",
+        pc |-> "fwait",
+        polled |-> TRUE,
+        call |-> 1,
+        key |-> "k1",
+        tx |-> "begun",
+        conn |-> 1,
+        ttl |-> -1,
+        step |-> "begin",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> -1,
+        nonce |-> <<"none", 0>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ] ]
+/\ pace = [k |-> 0, age |-> 0]
+/\ appliedW = {}
+/\ rowSeq = [k1 |-> 0]
+/\ conn = << [ st |-> "open",
+     net |-> "silent",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |->
+         << [ fence |-> 1,
+              call |-> 1,
+              key |-> "k1",
+              step |-> "begin",
+              si |-> 0,
+              expect |-> -1,
+              nonce |-> <<"none", 0>>,
+              fire |-> FALSE,
+              from |-> "a1",
+              due |-> 0 ] >>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ] >>
+
+State 9: <MCNext line 125, col 26 to line 125, col 53 of module MC>
+/\ slotLive = TRUE
+/\ rec = [ k1 |->
+      [ owner |-> "M",
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> <<"k1", 0>> ] ]
+/\ mtxQueue = <<"k1">>
+/\ calls = [a1 |-> 1]
+/\ fc = [ silence |-> 1,
+  drop |-> 0,
+  srvErr |-> 0,
+  afterCommit |-> 0,
+  applyDrop |-> 0,
+  connFail |-> 0,
+  stall |-> 0,
+  panic |-> 0,
+  takeover |-> 0,
+  tfenced |-> 0,
+  park |-> 0,
+  appDrop |-> 0,
+  leaseDrop |-> 0 ]
+/\ maxFence = [k1 |-> 0]
+/\ pacingBad = FALSE
+/\ hs = [ k1 |->
+      [ hb |-> 1,
+        st |-> "Renewing",
+        ok |-> FALSE,
+        fence |-> 1,
+        version |-> 1,
+        la |-> 3,
+        cur |-> [n |-> 1, age |-> 0],
+        pend |-> [n |-> 0, age |-> 0],
+        beat |-> 3,
+        mode |-> "req",
+        wake |-> 0 ] ]
+/\ liveTasks = 0
+/\ mtxOwner = "a1"
+/\ leak = FALSE
+/\ p3bad = FALSE
+/\ slotConn = 1
+/\ slot = "Ready"
+/\ dstreak = 0
+/\ ctask = [st |-> "none", conn |-> 0, left |-> 0, age |-> 0]
+/\ committed = {}
+/\ rc = [fails |-> 0, hold |-> 0, last |-> "none", failAge |-> 0, fullD |-> 0]
+/\ rq = [ k1 |->
+      [ kind |-> "hb",
+        pc |-> "queued",
+        polled |-> TRUE,
+        call |-> 0,
+        key |-> "k1",
+        tx |-> "none",
+        conn |-> 0,
+        ttl |-> 5,
+        step |-> "none",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> 1,
+        nonce |-> <<"k1", 1>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ],
+  a1 |->
+      [ kind |-> "fenced",
+        pc |-> "fwait",
+        polled |-> TRUE,
+        call |-> 1,
+        key |-> "k1",
+        tx |-> "begun",
+        conn |-> 1,
+        ttl |-> -1,
+        step |-> "begin",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> -1,
+        nonce |-> <<"none", 0>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ] ]
+/\ pace = [k |-> 0, age |-> 0]
+/\ appliedW = {}
+/\ rowSeq = [k1 |-> 0]
+/\ conn = << [ st |-> "open",
+     net |-> "silent",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |->
+         << [ fence |-> 1,
+              call |-> 1,
+              key |-> "k1",
+              step |-> "begin",
+              si |-> 0,
+              expect |-> -1,
+              nonce |-> <<"none", 0>>,
+              fire |-> FALSE,
+              from |-> "a1",
+              due |-> 0 ] >>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ] >>
+
+State 10: <MCNext line 138, col 8 to line 138, col 27 of module MC>
+/\ slotLive = TRUE
+/\ rec = [ k1 |->
+      [ owner |-> "M",
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> <<"k1", 0>> ] ]
+/\ mtxQueue = <<"k1">>
+/\ calls = [a1 |-> 1]
+/\ fc = [ silence |-> 1,
+  drop |-> 0,
+  srvErr |-> 0,
+  afterCommit |-> 0,
+  applyDrop |-> 0,
+  connFail |-> 0,
+  stall |-> 0,
+  panic |-> 0,
+  takeover |-> 0,
+  tfenced |-> 0,
+  park |-> 0,
+  appDrop |-> 0,
+  leaseDrop |-> 0 ]
+/\ maxFence = [k1 |-> 0]
+/\ pacingBad = FALSE
+/\ hs = [ k1 |->
+      [ hb |-> 1,
+        st |-> "Renewing",
+        ok |-> FALSE,
+        fence |-> 1,
+        version |-> 1,
+        la |-> 4,
+        cur |-> [n |-> 1, age |-> 1],
+        pend |-> [n |-> 0, age |-> 0],
+        beat |-> 2,
+        mode |-> "req",
+        wake |-> 0 ] ]
+/\ liveTasks = 0
+/\ mtxOwner = "a1"
+/\ leak = FALSE
+/\ p3bad = FALSE
+/\ slotConn = 1
+/\ slot = "Ready"
+/\ dstreak = 0
+/\ ctask = [st |-> "none", conn |-> 0, left |-> 0, age |-> 0]
+/\ committed = {}
+/\ rc = [fails |-> 0, hold |-> 0, last |-> "none", failAge |-> 0, fullD |-> 0]
+/\ rq = [ k1 |->
+      [ kind |-> "hb",
+        pc |-> "queued",
+        polled |-> TRUE,
+        call |-> 0,
+        key |-> "k1",
+        tx |-> "none",
+        conn |-> 0,
+        ttl |-> 4,
+        step |-> "none",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> 1,
+        nonce |-> <<"k1", 1>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ],
+  a1 |->
+      [ kind |-> "fenced",
+        pc |-> "fwait",
+        polled |-> TRUE,
+        call |-> 1,
+        key |-> "k1",
+        tx |-> "begun",
+        conn |-> 1,
+        ttl |-> -1,
+        step |-> "begin",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> -1,
+        nonce |-> <<"none", 0>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ] ]
+/\ pace = [k |-> 0, age |-> 0]
+/\ appliedW = {}
+/\ rowSeq = [k1 |-> 0]
+/\ conn = << [ st |-> "open",
+     net |-> "silent",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |->
+         << [ fence |-> 1,
+              call |-> 1,
+              key |-> "k1",
+              step |-> "begin",
+              si |-> 0,
+              expect |-> -1,
+              nonce |-> <<"none", 0>>,
+              fire |-> FALSE,
+              from |-> "a1",
+              due |-> 0 ] >>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ] >>
+
+State 11: <MCNext line 138, col 8 to line 138, col 27 of module MC>
+/\ slotLive = TRUE
+/\ rec = [ k1 |->
+      [ owner |-> "M",
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> <<"k1", 0>> ] ]
+/\ mtxQueue = <<"k1">>
+/\ calls = [a1 |-> 1]
+/\ fc = [ silence |-> 1,
+  drop |-> 0,
+  srvErr |-> 0,
+  afterCommit |-> 0,
+  applyDrop |-> 0,
+  connFail |-> 0,
+  stall |-> 0,
+  panic |-> 0,
+  takeover |-> 0,
+  tfenced |-> 0,
+  park |-> 0,
+  appDrop |-> 0,
+  leaseDrop |-> 0 ]
+/\ maxFence = [k1 |-> 0]
+/\ pacingBad = FALSE
+/\ hs = [ k1 |->
+      [ hb |-> 1,
+        st |-> "Renewing",
+        ok |-> FALSE,
+        fence |-> 1,
+        version |-> 1,
+        la |-> 5,
+        cur |-> [n |-> 1, age |-> 2],
+        pend |-> [n |-> 0, age |-> 0],
+        beat |-> 1,
+        mode |-> "req",
+        wake |-> 0 ] ]
+/\ liveTasks = 0
+/\ mtxOwner = "a1"
+/\ leak = FALSE
+/\ p3bad = FALSE
+/\ slotConn = 1
+/\ slot = "Ready"
+/\ dstreak = 0
+/\ ctask = [st |-> "none", conn |-> 0, left |-> 0, age |-> 0]
+/\ committed = {}
+/\ rc = [fails |-> 0, hold |-> 0, last |-> "none", failAge |-> 0, fullD |-> 0]
+/\ rq = [ k1 |->
+      [ kind |-> "hb",
+        pc |-> "queued",
+        polled |-> TRUE,
+        call |-> 0,
+        key |-> "k1",
+        tx |-> "none",
+        conn |-> 0,
+        ttl |-> 3,
+        step |-> "none",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> 1,
+        nonce |-> <<"k1", 1>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ],
+  a1 |->
+      [ kind |-> "fenced",
+        pc |-> "fwait",
+        polled |-> TRUE,
+        call |-> 1,
+        key |-> "k1",
+        tx |-> "begun",
+        conn |-> 1,
+        ttl |-> -1,
+        step |-> "begin",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> -1,
+        nonce |-> <<"none", 0>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ] ]
+/\ pace = [k |-> 0, age |-> 0]
+/\ appliedW = {}
+/\ rowSeq = [k1 |-> 0]
+/\ conn = << [ st |-> "open",
+     net |-> "silent",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |->
+         << [ fence |-> 1,
+              call |-> 1,
+              key |-> "k1",
+              step |-> "begin",
+              si |-> 0,
+              expect |-> -1,
+              nonce |-> <<"none", 0>>,
+              fire |-> FALSE,
+              from |-> "a1",
+              due |-> 0 ] >>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ] >>
+
+State 12: <MCNext line 138, col 8 to line 138, col 27 of module MC>
+/\ slotLive = TRUE
+/\ rec = [ k1 |->
+      [ owner |-> "M",
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> <<"k1", 0>> ] ]
+/\ mtxQueue = <<"k1">>
+/\ calls = [a1 |-> 1]
+/\ fc = [ silence |-> 1,
+  drop |-> 0,
+  srvErr |-> 0,
+  afterCommit |-> 0,
+  applyDrop |-> 0,
+  connFail |-> 0,
+  stall |-> 0,
+  panic |-> 0,
+  takeover |-> 0,
+  tfenced |-> 0,
+  park |-> 0,
+  appDrop |-> 0,
+  leaseDrop |-> 0 ]
+/\ maxFence = [k1 |-> 0]
+/\ pacingBad = FALSE
+/\ hs = [ k1 |->
+      [ hb |-> 1,
+        st |-> "Renewing",
+        ok |-> FALSE,
+        fence |-> 1,
+        version |-> 1,
+        la |-> 6,
+        cur |-> [n |-> 1, age |-> 3],
+        pend |-> [n |-> 0, age |-> 0],
+        beat |-> 0,
+        mode |-> "req",
+        wake |-> 0 ] ]
+/\ liveTasks = 0
+/\ mtxOwner = "a1"
+/\ leak = FALSE
+/\ p3bad = FALSE
+/\ slotConn = 1
+/\ slot = "Ready"
+/\ dstreak = 0
+/\ ctask = [st |-> "none", conn |-> 0, left |-> 0, age |-> 0]
+/\ committed = {}
+/\ rc = [fails |-> 0, hold |-> 0, last |-> "none", failAge |-> 0, fullD |-> 0]
+/\ rq = [ k1 |->
+      [ kind |-> "hb",
+        pc |-> "queued",
+        polled |-> TRUE,
+        call |-> 0,
+        key |-> "k1",
+        tx |-> "none",
+        conn |-> 0,
+        ttl |-> 2,
+        step |-> "none",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> 1,
+        nonce |-> <<"k1", 1>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ],
+  a1 |->
+      [ kind |-> "fenced",
+        pc |-> "fwait",
+        polled |-> TRUE,
+        call |-> 1,
+        key |-> "k1",
+        tx |-> "begun",
+        conn |-> 1,
+        ttl |-> -1,
+        step |-> "begin",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> -1,
+        nonce |-> <<"none", 0>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ] ]
+/\ pace = [k |-> 0, age |-> 0]
+/\ appliedW = {}
+/\ rowSeq = [k1 |-> 0]
+/\ conn = << [ st |-> "open",
+     net |-> "silent",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |->
+         << [ fence |-> 1,
+              call |-> 1,
+              key |-> "k1",
+              step |-> "begin",
+              si |-> 0,
+              expect |-> -1,
+              nonce |-> <<"none", 0>>,
+              fire |-> FALSE,
+              from |-> "a1",
+              due |-> 0 ] >>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ] >>
+
+State 13: <MCNext line 138, col 8 to line 138, col 27 of module MC>
+/\ slotLive = TRUE
+/\ rec = [ k1 |->
+      [ owner |-> "M",
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> <<"k1", 0>> ] ]
+/\ mtxQueue = <<"k1">>
+/\ calls = [a1 |-> 1]
+/\ fc = [ silence |-> 1,
+  drop |-> 0,
+  srvErr |-> 0,
+  afterCommit |-> 0,
+  applyDrop |-> 0,
+  connFail |-> 0,
+  stall |-> 0,
+  panic |-> 0,
+  takeover |-> 0,
+  tfenced |-> 0,
+  park |-> 0,
+  appDrop |-> 0,
+  leaseDrop |-> 0 ]
+/\ maxFence = [k1 |-> 0]
+/\ pacingBad = FALSE
+/\ hs = [ k1 |->
+      [ hb |-> 1,
+        st |-> "Renewing",
+        ok |-> FALSE,
+        fence |-> 1,
+        version |-> 1,
+        la |-> 7,
+        cur |-> [n |-> 1, age |-> 4],
+        pend |-> [n |-> 0, age |-> 0],
+        beat |-> -1,
+        mode |-> "req",
+        wake |-> 0 ] ]
+/\ liveTasks = 0
+/\ mtxOwner = "a1"
+/\ leak = FALSE
+/\ p3bad = FALSE
+/\ slotConn = 1
+/\ slot = "Ready"
+/\ dstreak = 0
+/\ ctask = [st |-> "none", conn |-> 0, left |-> 0, age |-> 0]
+/\ committed = {}
+/\ rc = [fails |-> 0, hold |-> 0, last |-> "none", failAge |-> 0, fullD |-> 0]
+/\ rq = [ k1 |->
+      [ kind |-> "hb",
+        pc |-> "queued",
+        polled |-> TRUE,
+        call |-> 0,
+        key |-> "k1",
+        tx |-> "none",
+        conn |-> 0,
+        ttl |-> 1,
+        step |-> "none",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> 1,
+        nonce |-> <<"k1", 1>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ],
+  a1 |->
+      [ kind |-> "fenced",
+        pc |-> "fwait",
+        polled |-> TRUE,
+        call |-> 1,
+        key |-> "k1",
+        tx |-> "begun",
+        conn |-> 1,
+        ttl |-> -1,
+        step |-> "begin",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> -1,
+        nonce |-> <<"none", 0>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ] ]
+/\ pace = [k |-> 0, age |-> 0]
+/\ appliedW = {}
+/\ rowSeq = [k1 |-> 0]
+/\ conn = << [ st |-> "open",
+     net |-> "silent",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |->
+         << [ fence |-> 1,
+              call |-> 1,
+              key |-> "k1",
+              step |-> "begin",
+              si |-> 0,
+              expect |-> -1,
+              nonce |-> <<"none", 0>>,
+              fire |-> FALSE,
+              from |-> "a1",
+              due |-> 0 ] >>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ] >>
+
+State 14: <MCNext line 138, col 8 to line 138, col 27 of module MC>
+/\ slotLive = TRUE
+/\ rec = [ k1 |->
+      [ owner |-> "M",
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> <<"k1", 0>> ] ]
+/\ mtxQueue = <<"k1">>
+/\ calls = [a1 |-> 1]
+/\ fc = [ silence |-> 1,
+  drop |-> 0,
+  srvErr |-> 0,
+  afterCommit |-> 0,
+  applyDrop |-> 0,
+  connFail |-> 0,
+  stall |-> 0,
+  panic |-> 0,
+  takeover |-> 0,
+  tfenced |-> 0,
+  park |-> 0,
+  appDrop |-> 0,
+  leaseDrop |-> 0 ]
+/\ maxFence = [k1 |-> 0]
+/\ pacingBad = FALSE
+/\ hs = [ k1 |->
+      [ hb |-> 1,
+        st |-> "Renewing",
+        ok |-> FALSE,
+        fence |-> 1,
+        version |-> 1,
+        la |-> 8,
+        cur |-> [n |-> 1, age |-> 5],
+        pend |-> [n |-> 0, age |-> 0],
+        beat |-> -2,
+        mode |-> "req",
+        wake |-> 0 ] ]
+/\ liveTasks = 0
+/\ mtxOwner = "a1"
+/\ leak = FALSE
+/\ p3bad = FALSE
+/\ slotConn = 1
+/\ slot = "Ready"
+/\ dstreak = 0
+/\ ctask = [st |-> "none", conn |-> 0, left |-> 0, age |-> 0]
+/\ committed = {}
+/\ rc = [fails |-> 0, hold |-> 0, last |-> "none", failAge |-> 0, fullD |-> 0]
+/\ rq = [ k1 |->
+      [ kind |-> "hb",
+        pc |-> "queued",
+        polled |-> TRUE,
+        call |-> 0,
+        key |-> "k1",
+        tx |-> "none",
+        conn |-> 0,
+        ttl |-> 0,
+        step |-> "none",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> 1,
+        nonce |-> <<"k1", 1>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ],
+  a1 |->
+      [ kind |-> "fenced",
+        pc |-> "fwait",
+        polled |-> TRUE,
+        call |-> 1,
+        key |-> "k1",
+        tx |-> "begun",
+        conn |-> 1,
+        ttl |-> -1,
+        step |-> "begin",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> -1,
+        nonce |-> <<"none", 0>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ] ]
+/\ pace = [k |-> 0, age |-> 0]
+/\ appliedW = {}
+/\ rowSeq = [k1 |-> 0]
+/\ conn = << [ st |-> "open",
+     net |-> "silent",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |->
+         << [ fence |-> 1,
+              call |-> 1,
+              key |-> "k1",
+              step |-> "begin",
+              si |-> 0,
+              expect |-> -1,
+              nonce |-> <<"none", 0>>,
+              fire |-> FALSE,
+              from |-> "a1",
+              due |-> 0 ] >>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ] >>
+
+State 15: <MCNext line 125, col 26 to line 125, col 53 of module MC>
+/\ slotLive = TRUE
+/\ rec = [ k1 |->
+      [ owner |-> "M",
+        fence |-> 1,
+        version |-> 1,
+        released |-> FALSE,
+        writer |-> <<"k1", 0>> ] ]
+/\ mtxQueue = <<>>
+/\ calls = [a1 |-> 1]
+/\ fc = [ silence |-> 1,
+  drop |-> 0,
+  srvErr |-> 0,
+  afterCommit |-> 0,
+  applyDrop |-> 0,
+  connFail |-> 0,
+  stall |-> 0,
+  panic |-> 0,
+  takeover |-> 0,
+  tfenced |-> 0,
+  park |-> 0,
+  appDrop |-> 0,
+  leaseDrop |-> 0 ]
+/\ maxFence = [k1 |-> 0]
+/\ pacingBad = FALSE
+/\ hs = [ k1 |->
+      [ hb |-> 1,
+        st |-> "Renewing",
+        ok |-> FALSE,
+        fence |-> 1,
+        version |-> 1,
+        la |-> 8,
+        cur |-> [n |-> 1, age |-> 5],
+        pend |-> [n |-> 0, age |-> 0],
+        beat |-> -2,
+        mode |-> "req",
+        wake |-> 0 ] ]
+/\ liveTasks = 0
+/\ mtxOwner = "a1"
+/\ leak = FALSE
+/\ p3bad = FALSE
+/\ slotConn = 1
+/\ slot = "Ready"
+/\ dstreak = 0
+/\ ctask = [st |-> "none", conn |-> 0, left |-> 0, age |-> 0]
+/\ committed = {}
+/\ rc = [fails |-> 0, hold |-> 0, last |-> "none", failAge |-> 0, fullD |-> 0]
+/\ rq = [ k1 |->
+      [ kind |-> "hb",
+        pc |-> "done",
+        polled |-> TRUE,
+        call |-> 0,
+        key |-> "k1",
+        tx |-> "none",
+        conn |-> 0,
+        ttl |-> -1,
+        step |-> "none",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "Timeout",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> 1,
+        nonce |-> <<"k1", 1>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ],
+  a1 |->
+      [ kind |-> "fenced",
+        pc |-> "fwait",
+        polled |-> TRUE,
+        call |-> 1,
+        key |-> "k1",
+        tx |-> "begun",
+        conn |-> 1,
+        ttl |-> -1,
+        step |-> "begin",
+        si |-> 0,
+        resp |->
+            [ k |-> "none",
+              e |-> "none",
+              n |-> 0,
+              row |->
+                  [ owner |-> "none",
+                    fence |-> 0,
+                    version |-> 0,
+                    released |-> FALSE,
+                    writer |-> <<"none", 0>> ] ],
+        out |-> "none",
+        orec |->
+            [ owner |-> "none",
+              fence |-> 0,
+              version |-> 0,
+              released |-> FALSE,
+              writer |-> <<"none", 0>> ],
+        expect |-> -1,
+        nonce |-> <<"none", 0>>,
+        sent |-> FALSE,
+        clean |-> TRUE,
+        src |-> "none",
+        errAge |-> 0,
+        errD |-> 0 ] ]
+/\ pace = [k |-> 0, age |-> 0]
+/\ appliedW = {}
+/\ rowSeq = [k1 |-> 0]
+/\ conn = << [ st |-> "open",
+     net |-> "silent",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |->
+         << [ fence |-> 1,
+              call |-> 1,
+              key |-> "k1",
+              step |-> "begin",
+              si |-> 0,
+              expect |-> -1,
+              nonce |-> <<"none", 0>>,
+              fire |-> FALSE,
+              from |-> "a1",
+              due |-> 0 ] >>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ],
+   [ st |-> "free",
+     net |-> "up",
+     orphan |-> FALSE,
+     removed |-> FALSE,
+     inbox |-> <<>>,
+     tx |->
+         [ owner |-> "none",
+           fence |-> 0,
+           open |-> FALSE,
+           aborted |-> FALSE,
+           call |-> 0,
+           key |-> "k1",
+           snap |-> -1,
+           lock |-> FALSE,
+           writes |-> 0 ] ] >>
+
+1084 states generated, 552 distinct states found, 68 states left on queue.
+The depth of the complete state graph search is 17.
+Checkpointing of run /home/ubuntu/lease-client-20261205/runs/lc-c-blind-dsql/scratch/tlc-states-1X2LB5/26-12-05-08-51-33.100
+Checkpointing completed at (2026-12-05 08:51:33)
+Finished in 00s at (2026-12-05 08:51:33)
+Trace exploration spec path: ./MC_TTrace_1796460693.tla
